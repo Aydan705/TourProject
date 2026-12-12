@@ -10,6 +10,7 @@ namespace Repository.Repositories
 
         //UserRepository IUnitOfWork.UserRepository { get; }
         public UserRepository UserRepository { get; }
+        public TourRepository TourRepository { get; }
 
         public UnitOfWork(AppDbContext context)
         {

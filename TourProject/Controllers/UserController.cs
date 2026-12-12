@@ -44,7 +44,7 @@ namespace TourProject.Controllers
                         continue;
                     }
                     fullName = string.Join(" ", fullName.Split(new[] { ' ', '\t' }, StringSplitOptions.RemoveEmptyEntries));
-                    fullName.FormatFullName();
+                    fullName = fullName.FormatFullName();
 
                     break;
                 }

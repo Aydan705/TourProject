@@ -19,5 +19,24 @@ namespace Service.Helpers.Extensions
 
             return string.Join(" ", words);
         }
+
+        public static string ToSentenceCase(this string text)
+        {
+            ArgumentException.ThrowIfNullOrWhiteSpace(text);
+
+            var culture = CultureInfo.GetCultureInfo("az-Latn-AZ");
+            var characters = text.ToLower(culture).ToCharArray();
+
+            for (int i = 0; i < characters.Length; i++)
+            {
+                if (char.IsLetter(characters[i]))
+                {
+                    characters[i] = char.ToUpper(characters[i], culture);
+                    break;
+                }
+            }
+
+            return new string(characters);
+        }
     }
 }
