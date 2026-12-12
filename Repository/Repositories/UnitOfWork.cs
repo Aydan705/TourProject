@@ -16,6 +16,7 @@ namespace Repository.Repositories
         {
             _context = context;
             UserRepository = new UserRepository(context);
+            TourRepository = new TourRepository(context);
         }
         public void Dispose()
         {

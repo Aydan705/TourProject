@@ -7,7 +7,12 @@ using TourProject.Controllers;
 //Console.WriteLine("Hello, World!");
 using IUnitOfWork unitOfWork = new UnitOfWork(new Repository.Data.AppDbContext());
 IUserService userService = new UserService(unitOfWork);
+ITourService tourService = new TourService(unitOfWork);
 
+var tourController = new TourController();
+//tourController.AddTour();
+tourController.GetAllTours();
+tourController.DeleteTour();
 //var userController = new UserController();
 ////userController.AddUser();
 //var user = userController.GetByEmail();
