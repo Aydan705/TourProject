@@ -1,0 +1,77 @@
+﻿using Domain.Entities;
+using Repository.Repositories.IRepositories;
+using Service.Services.IServices;
+
+namespace Service.Services
+{
+    public class UserService : IUserService
+    {
+        private readonly IUnitOfWork _unitOfWork;
+        public UserService(IUnitOfWork unitOfWork)
+        {
+            _unitOfWork = unitOfWork;
+        }
+        public void AddUser(User user)
+        {
+            _unitOfWork.UserRepository.Add(user);
+            _unitOfWork.SaveChange();
+        }
+        public void UpdateUser(int? id, User user)
+        {
+            if(id is null)
+            {
+                throw new ArgumentNullException(nameof(id));
+            }
+            var existingUser = _unitOfWork.UserRepository.GetById((int)id);
+            if(existingUser is null)
+            {
+                throw new ArgumentException("User not found", nameof(id));
+            }
+            _unitOfWork.UserRepository.Update(user);
+            _unitOfWork.SaveChange();
+        }
+        public void DeleteUser(int? id)
+        {
+            if(id is null)
+            {
+                throw new ArgumentNullException(nameof(id));
+            }
+            var user = _unitOfWork.UserRepository.GetById((int)id);
+            if(user is null)
+            {
+                throw new ArgumentException("User not found", nameof(id));
+            }
+            _unitOfWork.UserRepository.Delete(user);
+            _unitOfWork.SaveChange();
+        }
+        public List<User> GetAllUsers(params string[] includes)
+        {
+            return _unitOfWork.UserRepository.GetAll(includes);
+        }
+        public List<User> GetAllUsersWith()
+        {
+            return _unitOfWork.UserRepository.GetAllWith();
+        }
+        public User? GetUserById(int? id, params string[] includes)
+        {
+            if(id is null) throw new ArgumentNullException(nameof(id));
+            var user = _unitOfWork.UserRepository.GetById((int)id, includes);
+            if(user is null)
+            {
+                throw new ArgumentException("User not found", nameof(id));
+            }
+            return user;
+        }
+        public User? GetByEmail(string email, string password)
+        {
+            if (string.IsNullOrWhiteSpace(email)) throw new ArgumentNullException(nameof(email));
+            if (string.IsNullOrWhiteSpace(password)) throw new ArgumentNullException(nameof(password));
+            var user = _unitOfWork.UserRepository.GetByEmail(email, password);
+            if (user is null)
+            {
+                throw new ArgumentException("User not found", nameof(email));
+            }
+            return user;
+        }
+    }
+}
