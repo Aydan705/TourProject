@@ -16,7 +16,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261212190717_CreatedTourTable";
+    public override string LastMigrationId => "20261213172045_CreatedBookingTable";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -26,6 +26,42 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
             .HasAnnotation("Relational:MaxIdentifierLength", 128);
 
         SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
+
+        modelBuilder.Entity("Domain.Entities.Booking", b =>
+            {
+                var id = b.Property<int>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("int");
+
+                SqlServerPropertyBuilderExtensions.UseIdentityColumn(id);
+
+                b.Property<DateTime>("CreatedAt")
+                    .HasColumnType("datetime2");
+
+                b.Property<string>("CustomerName")
+                    .IsRequired()
+                    .HasColumnType("nvarchar(max)");
+
+                b.Property<int>("SeatCount")
+                    .HasColumnType("int");
+
+                b.Property<int>("Status")
+                    .HasColumnType("int");
+
+                b.Property<int>("TourId")
+                    .HasColumnType("int");
+
+                b.Property<int>("UserId")
+                    .HasColumnType("int");
+
+                b.HasKey("Id");
+
+                b.HasIndex("TourId");
+
+                b.HasIndex("UserId");
+
+                b.ToTable("Bookings");
+            });
 
         modelBuilder.Entity("Domain.Entities.Tour", b =>
             {
@@ -86,6 +122,35 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                 b.HasKey("Id");
 
                 b.ToTable("Users");
+            });
+
+        modelBuilder.Entity("Domain.Entities.Booking", b =>
+            {
+                b.HasOne("Domain.Entities.Tour", "Tour")
+                    .WithMany("Bookings")
+                    .HasForeignKey("TourId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
+
+                b.HasOne("Domain.Entities.User", "User")
+                    .WithMany("Bookings")
+                    .HasForeignKey("UserId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
+
+                b.Navigation("Tour");
+
+                b.Navigation("User");
+            });
+
+        modelBuilder.Entity("Domain.Entities.Tour", b =>
+            {
+                b.Navigation("Bookings");
+            });
+
+        modelBuilder.Entity("Domain.Entities.User", b =>
+            {
+                b.Navigation("Bookings");
             });
 #pragma warning restore 612, 618
     }

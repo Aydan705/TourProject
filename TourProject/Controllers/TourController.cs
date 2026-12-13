@@ -70,6 +70,26 @@ namespace TourProject.Controllers
                     destination = destination.ToSentenceCase();
                     break;
                 }
+                DateTime? startDate;
+                while (true)
+                {
+                    Console.Write("Enter start date (yyyy-MM-dd): ");
+                    string? startDateInput = Console.ReadLine();
+                    if (DateTime.TryParse(startDateInput, out DateTime parsedStartDate))
+                    {
+                        if (parsedStartDate < DateTime.Now)
+                        {
+                            Console.WriteLine("Start date cannot be in the past. Please try again.");
+                            continue;
+                        }
+                        startDate = parsedStartDate;
+                        break;
+                    }
+                    else
+                    {
+                        Console.WriteLine("Invalid date format. Please enter a valid date in the format yyyy-MM-dd.");
+                    }
+                }
                 decimal? price;
                 while (true)
                 {
@@ -114,6 +134,7 @@ namespace TourProject.Controllers
                 {
                     Name = name,
                     Destination = destination,
+                    StartDate = startDate ?? DateTime.Now,
                     Price = price,
                     Capacity = capacity
                 };

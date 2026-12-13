@@ -11,12 +11,13 @@ namespace Repository.Repositories
         //UserRepository IUnitOfWork.UserRepository { get; }
         public UserRepository UserRepository { get; }
         public TourRepository TourRepository { get; }
-
+        public BookingRepository BookingRepository { get; }
         public UnitOfWork(AppDbContext context)
         {
             _context = context;
             UserRepository = new UserRepository(context);
             TourRepository = new TourRepository(context);
+            BookingRepository = new BookingRepository(context);
         }
         public void Dispose()
         {

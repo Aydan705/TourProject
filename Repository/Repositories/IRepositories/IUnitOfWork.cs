@@ -4,6 +4,8 @@
     {
         UserRepository UserRepository { get; }
         TourRepository TourRepository { get; }
+        BookingRepository BookingRepository { get; }
+
         void SaveChange();
         void Dispose();
     }
