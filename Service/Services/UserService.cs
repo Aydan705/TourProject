@@ -55,10 +55,10 @@ namespace Service.Services
         {
             return _unitOfWork.UserRepository.GetAll(includes);
         }
-        public List<User> GetAllUsersWith()
-        {
-            return _unitOfWork.UserRepository.GetAllWith();
-        }
+        //public List<User> GetAllUsersWith()
+        //{
+        //    return _unitOfWork.UserRepository.GetAllWith();
+        //}
         public User? GetUserById(int? id, params string[] includes)
         {
             if(id is null) throw new ArgumentNullException(nameof(id));
@@ -72,6 +72,7 @@ namespace Service.Services
         public User? GetByEmail(string email, string password)
         {
             if (string.IsNullOrWhiteSpace(email)) throw new ArgumentNullException(nameof(email));
+            email = email.Trim().ToLowerInvariant();
             if (string.IsNullOrWhiteSpace(password)) throw new ArgumentNullException(nameof(password));
             var user = _unitOfWork.UserRepository.GetByEmail(email, password);
             if (user is null)

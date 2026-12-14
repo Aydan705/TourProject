@@ -1,0 +1,17 @@
+C:\Users\Asus Vivobook\Desktop\ORMProject\TourProject\Domain\bin\CurrentReview\Domain.deps.json
+C:\Users\Asus Vivobook\Desktop\ORMProject\TourProject\Domain\bin\CurrentReview\Domain.runtimeconfig.json
+C:\Users\Asus Vivobook\Desktop\ORMProject\TourProject\Domain\bin\CurrentReview\Domain.runtimeconfig.dev.json
+C:\Users\Asus Vivobook\Desktop\ORMProject\TourProject\Domain\bin\CurrentReview\Domain.dll
+C:\Users\Asus Vivobook\Desktop\ORMProject\TourProject\Domain\bin\CurrentReview\Domain.pdb
+C:\Users\Asus Vivobook\Desktop\ORMProject\TourProject\Domain\obj\CurrentReview\Domain.csproj.AssemblyReference.cache
+C:\Users\Asus Vivobook\Desktop\ORMProject\TourProject\Domain\obj\CurrentReview\Domain.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Asus Vivobook\Desktop\ORMProject\TourProject\Domain\obj\CurrentReview\Domain.AssemblyInfoInputs.cache
+C:\Users\Asus Vivobook\Desktop\ORMProject\TourProject\Domain\obj\CurrentReview\Domain.AssemblyInfo.cs
+C:\Users\Asus Vivobook\Desktop\ORMProject\TourProject\Domain\obj\CurrentReview\Domain.csproj.CoreCompileInputs.cache
+C:\Users\Asus Vivobook\Desktop\ORMProject\TourProject\Domain\obj\CurrentReview\Domain.sourcelink.json
+C:\Users\Asus Vivobook\Desktop\ORMProject\TourProject\Domain\obj\CurrentReview\Domain.dll
+C:\Users\Asus Vivobook\Desktop\ORMProject\TourProject\Domain\obj\CurrentReview\refint\Domain.dll
+C:\Users\Asus Vivobook\Desktop\ORMProject\TourProject\Domain\obj\CurrentReview\Domain.pdb
+C:\Users\Asus Vivobook\Desktop\ORMProject\TourProject\Domain\obj\CurrentReview\Domain.genruntimeconfig.cache
+C:\Users\Asus Vivobook\Desktop\ORMProject\TourProject\Domain\obj\CurrentReview\ref\Domain.dll
+C:\Users\Asus Vivobook\Desktop\ORMProject\TourProject\Domain\obj\CurrentReview\Domain.csproj.Up2Date

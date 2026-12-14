@@ -37,10 +37,10 @@ namespace Repository.Repositories
             return query.ToList();
         }
 
-        public List<T> GetAllWith()
-        {
-            return _dbSet.ToList();
-        }
+        //public List<T> GetAllWith()
+        //{
+        //    return _dbSet.ToList();
+        //}
 
         public T? GetById(int id, params string[] includes)
         {

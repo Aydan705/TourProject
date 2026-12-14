@@ -11,8 +11,8 @@ ITourService tourService = new TourService(unitOfWork);
 
 var tourController = new TourController();
 //tourController.AddTour();
-tourController.GetAllTours();
-tourController.DeleteTour();
+//tourController.GetAllTours();
+//tourController.DeleteTour();
 //var userController = new UserController();
 ////userController.AddUser();
 //var user = userController.GetByEmail();

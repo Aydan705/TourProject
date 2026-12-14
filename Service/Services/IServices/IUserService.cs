@@ -8,7 +8,7 @@ namespace Service.Services.IServices
         void UpdateUser(int? id,User user);
         void DeleteUser(int? id);
         List<User> GetAllUsers(params string[] includes);
-        List<User> GetAllUsersWith();
+        //List<User> GetAllUsersWith();
         User? GetUserById(int? id, params string[] includes);
         User? GetByEmail(string email, string password);
         bool ExistsByEmail(string email);
