@@ -12,6 +12,7 @@ namespace Service.Services.IServices
         List<Booking> GetAllBookings(params string[] includes);
         Booking? GetBookingById(int? id, params string[] includes);
         List<Booking> GetAllBookingsWith();
-        int GetBookedSeatsCount(int tourId);
+        int GetBookedSeatsCount(int tourId, int bookingId);
+        bool HasActiveBooking(int userId, int tourId);
     }
 }

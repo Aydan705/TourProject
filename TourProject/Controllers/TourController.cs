@@ -90,7 +90,7 @@ namespace TourProject.Controllers
                         Console.WriteLine("Invalid date format. Please enter a valid date in the format yyyy-MM-dd.");
                     }
                 }
-                decimal? price;
+                decimal price;
                 while (true)
                 {
                     Console.Write("Enter price: ");
@@ -110,7 +110,7 @@ namespace TourProject.Controllers
                         Console.WriteLine("Invalid price format. Please enter a valid decimal number.");
                     }
                 }
-                int? capacity;
+                int capacity;
                 while (true)
                 {
                     Console.Write("Enter capacity: ");
@@ -322,7 +322,7 @@ namespace TourProject.Controllers
 
                     break;
                 }
-                decimal? price;
+                decimal price;
                 while (true)
                 {
                     Console.Write("Enter new price: ");
@@ -348,7 +348,7 @@ namespace TourProject.Controllers
                         Console.WriteLine("Invalid price format. Please enter a valid decimal number.");
                     }
                 }
-                int? capacity;
+                int capacity;
                 while (true)
                 {
                     Console.Write("Enter new capacity: ");

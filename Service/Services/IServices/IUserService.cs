@@ -11,6 +11,7 @@ namespace Service.Services.IServices
         List<User> GetAllUsersWith();
         User? GetUserById(int? id, params string[] includes);
         User? GetByEmail(string email, string password);
+        bool ExistsByEmail(string email);
 
     }
 }

@@ -16,5 +16,9 @@ namespace Repository.Repositories
         {
             return _context.Users.FirstOrDefault(u => u.Email == email && u.Password == password);
         }
+        public bool ExistsByEmail(string email)
+        {
+            return _context.Users.Any(u => u.Email == email);
+        }
     }
 }

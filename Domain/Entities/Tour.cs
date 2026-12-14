@@ -7,10 +7,10 @@
         public string Name { get; set; }
         public string Destination { get; set; }
         public DateTime StartDate { get; set; } = DateTime.Now;
-        public decimal? Price { get; set; }
-        public int? Capacity { get; set; }
-        public int BookingByUserId { get; set; }
-        public User User { get; set; } = null!;
+        public decimal Price { get; set; }
+        public int Capacity { get; set; }
+        public int CreatedByUserId { get; set; }
+        public User CreatedByUser { get; set; } = null!;
         public ICollection<Booking> Bookings { get; set; } = [];
         public Tour()
         {

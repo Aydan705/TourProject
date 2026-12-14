@@ -18,12 +18,20 @@ namespace Repository.Repositories
             return _context.Bookings.FirstOrDefault(b => b.TourId == tourId);
         }
          
-        public int GetBookedSeatsCount(int tourId)
+        public int GetBookedSeatsCount(int tourId, int bookingId)
         {
             return _context.Bookings
-                .Where(b => b.TourId == tourId && b.Status == Status.Active)
+                .Where(b => b.TourId == tourId && b.Status == Status.Active && b.Id != bookingId)
                 .Sum(b => b.SeatCount);
         }
+        //public int GetBookedSeatsExcludingBooking(int tourId, int bookingId)
+        //{
+        //    return _context.Bookings
+        //        .Where(b => b.TourId == tourId &&
+        //                    b.Status == Status.Active &&
+        //                    b.Id != bookingId)
+        //        .Sum(b => b.SeatCount);
+        //}
         public void CancelBooking(int? id)
         {
             var booking = _context.Bookings.FirstOrDefault(b => b.Id == id);
@@ -36,6 +44,9 @@ namespace Repository.Repositories
             booking.Status = Status.Active;
             _context.SaveChanges();
         }
-
+        public bool HasActiveBooking(int userId, int tourId)
+        {
+            return _context.Bookings.Any(b => b.UserId == userId && b.TourId == tourId && b.Status == Status.Active);
+        }
     }
 }

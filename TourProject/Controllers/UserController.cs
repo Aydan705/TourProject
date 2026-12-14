@@ -69,6 +69,11 @@ namespace TourProject.Controllers
                         Console.WriteLine("Email must contain '@' and '.'. Please try again.");
                         continue;
                     }
+                    if(_userService.ExistsByEmail(email))
+                    {
+                        Console.WriteLine("Email already exists. Please try again.");
+                        continue;
+                    }
                     break;
                 }
                 string? password;

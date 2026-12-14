@@ -16,7 +16,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261213172045_CreatedBookingTable";
+    public override string LastMigrationId => "20261214062739_UpdatedVersionOfModels";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -48,6 +48,9 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                 b.Property<int>("Status")
                     .HasColumnType("int");
 
+                b.Property<decimal>("TotalPrice")
+                    .HasColumnType("decimal(18,2)");
+
                 b.Property<int>("TourId")
                     .HasColumnType("int");
 
@@ -71,11 +74,14 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
 
                 SqlServerPropertyBuilderExtensions.UseIdentityColumn(id);
 
-                b.Property<int?>("Capacity")
+                b.Property<int>("Capacity")
                     .HasColumnType("int");
 
                 b.Property<DateTime>("CreatedAt")
                     .HasColumnType("datetime2");
+
+                b.Property<int>("CreatedByUserId")
+                    .HasColumnType("int");
 
                 b.Property<string>("Destination")
                     .IsRequired()
@@ -85,13 +91,15 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                     .IsRequired()
                     .HasColumnType("nvarchar(max)");
 
-                b.Property<decimal?>("Price")
+                b.Property<decimal>("Price")
                     .HasColumnType("decimal(18,2)");
 
                 b.Property<DateTime>("StartDate")
                     .HasColumnType("datetime2");
 
                 b.HasKey("Id");
+
+                b.HasIndex("CreatedByUserId");
 
                 b.ToTable("Tours");
             });
@@ -129,18 +137,29 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                 b.HasOne("Domain.Entities.Tour", "Tour")
                     .WithMany("Bookings")
                     .HasForeignKey("TourId")
-                    .OnDelete(DeleteBehavior.Cascade)
+                    .OnDelete(DeleteBehavior.Restrict)
                     .IsRequired();
 
                 b.HasOne("Domain.Entities.User", "User")
                     .WithMany("Bookings")
                     .HasForeignKey("UserId")
-                    .OnDelete(DeleteBehavior.Cascade)
+                    .OnDelete(DeleteBehavior.Restrict)
                     .IsRequired();
 
                 b.Navigation("Tour");
 
                 b.Navigation("User");
+            });
+
+        modelBuilder.Entity("Domain.Entities.Tour", b =>
+            {
+                b.HasOne("Domain.Entities.User", "CreatedByUser")
+                    .WithMany("CreatedTours")
+                    .HasForeignKey("CreatedByUserId")
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .IsRequired();
+
+                b.Navigation("CreatedByUser");
             });
 
         modelBuilder.Entity("Domain.Entities.Tour", b =>
@@ -151,6 +170,8 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
         modelBuilder.Entity("Domain.Entities.User", b =>
             {
                 b.Navigation("Bookings");
+
+                b.Navigation("CreatedTours");
             });
 #pragma warning restore 612, 618
     }

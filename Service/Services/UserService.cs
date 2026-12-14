@@ -13,6 +13,13 @@ namespace Service.Services
         }
         public void AddUser(User user)
         {
+            user.Email = user.Email.Trim().ToLowerInvariant();
+
+            if (_unitOfWork.UserRepository.ExistsByEmail(user.Email))
+            {
+                throw new InvalidOperationException("Email already exists.");
+            }
+
             _unitOfWork.UserRepository.Add(user);
             _unitOfWork.SaveChange();
         }
@@ -72,6 +79,11 @@ namespace Service.Services
                 throw new ArgumentException("User not found", nameof(email));
             }
             return user;
+        }
+        public bool ExistsByEmail(string email)
+        {
+            if (string.IsNullOrWhiteSpace(email)) throw new ArgumentNullException(nameof(email));
+            return _unitOfWork.UserRepository.ExistsByEmail(email);
         }
     }
 }

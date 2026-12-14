@@ -21,6 +21,7 @@ namespace TourProject.Controllers
         {
             try
             {
+                
                 int tourId;
                 while (true)
                 {
@@ -44,6 +45,11 @@ namespace TourProject.Controllers
                     {
                         Console.WriteLine("Invalid input. Please enter a valid integer for Tour ID.");
                     }
+                }
+                if(_bookingService.HasActiveBooking(currentUser.Id, tourId))
+                {
+                    Console.WriteLine("You already have an active booking for this tour.");
+                    return;
                 }
                 int seatCount;
                 while (true)
@@ -76,6 +82,7 @@ namespace TourProject.Controllers
                     TourId = tourId,
                     UserId = currentUser.Id,
                     CustomerName = currentUser.FullName,
+                    TotalPrice = _tourService.GetTourById(tourId).Price * seatCount,
                     SeatCount = seatCount
                 };
 
