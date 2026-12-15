@@ -5,6 +5,7 @@ using Repository.Repositories.IRepositories;
 using Service.Helpers.Extensions;
 using Service.Services;
 using Service.Services.IServices;
+using System.Globalization;
 
 namespace TourProject.Controllers
 {
@@ -95,7 +96,7 @@ namespace TourProject.Controllers
                 {
                     Console.Write("Enter price: ");
                     string? priceInput = Console.ReadLine();
-                    if (decimal.TryParse(priceInput, out decimal parsedPrice))
+                    if (TryParsePrice(priceInput, out decimal parsedPrice))
                     {
                         if (parsedPrice < 0)
                         {
@@ -184,15 +185,18 @@ namespace TourProject.Controllers
                             continue;
                         }
                         var tour = _tourService.GetTourById(id);
-                        if (tour != null && tour.CreatedByUserId == currentUser.Id)
+                        if (tour is null || tour.IsDeleted)
                         {
-                            Console.WriteLine($"Id: {tour.Id}, Name: {tour.Name}, Destination: {tour.Destination}, Start Date: {tour.StartDate.ToShortDateString()}, Price: {tour.Price:C}, Capacity: {tour.Capacity}");
-                            break;
+                            Console.WriteLine("Tour not found or no longer available.");
+                            continue;
                         }
-                        else
-                        {
-                            Console.WriteLine("Tour not found or you are not the creator of this tour.");
-                        }
+
+                        Console.WriteLine(
+                            $"Id: {tour.Id}, Name: {tour.Name}, Destination: {tour.Destination}, " +
+                            $"Start Date: {tour.StartDate.ToShortDateString()}, " +
+                            $"Price: {tour.Price:C}, Capacity: {tour.Capacity}");
+
+                        break;
                     }
                     else
                     {
@@ -249,21 +253,38 @@ namespace TourProject.Controllers
                         }
                         break;
                     }
+
                     else
                     {
                         Console.WriteLine("Invalid ID format. Please enter a valid integer.");
                     }
                 }
-                var tour = _tourService.GetTourById(id);
+                var tour = _tourService.GetTourById(id, nameof(Tour.Bookings));
                 if (tour == null)
                 {
                     Console.WriteLine($"No tour found with ID {id}.");
+                    return;
+                }
+                if (tour.IsDeleted)
+                {
+                    Console.WriteLine("This tour has already been deleted.");
                     return;
                 }
                 if (tour.CreatedByUserId != currentUser.Id)
                 {
                     Console.WriteLine("You are not the creator of this tour.");
                     return;
+                }
+                if (tour.Bookings.Count > 0)
+                {
+                    Console.Write("This tour has bookings. Delete it and cancel active bookings? (y/n): ");
+                    string? answer = Console.ReadLine()?.Trim();
+
+                    if (!string.Equals(answer, "y", StringComparison.OrdinalIgnoreCase))
+                    {
+                        Console.WriteLine("Tour deletion cancelled.");
+                        return;
+                    }
                 }
                 _tourService.SoftDeleteTour(tour.Id);
                 Console.WriteLine($"Tour with ID {id} has been soft deleted successfully.");
@@ -375,7 +396,7 @@ namespace TourProject.Controllers
                         price = existingTour.Price;
                         break;
                     }
-                    if (decimal.TryParse(priceInput, out decimal parsedPrice))
+                    if (TryParsePrice(priceInput, out decimal parsedPrice))
                     {
                         if (parsedPrice < 0)
                         {
@@ -492,6 +513,16 @@ namespace TourProject.Controllers
             {
                 Console.WriteLine($"An error occurred while retrieving tours: {ex.Message}");
             }
+        }
+        private static bool TryParsePrice(string? input, out decimal price)
+        {
+            string? normalizedInput = input?.Trim().Replace(',', '.');
+
+            return decimal.TryParse(
+                normalizedInput,
+                NumberStyles.AllowLeadingSign | NumberStyles.AllowDecimalPoint,
+                CultureInfo.InvariantCulture,
+                out price);
         }
     }
 }

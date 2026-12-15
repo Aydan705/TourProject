@@ -47,11 +47,6 @@ namespace TourProject.Controllers
                             Console.WriteLine("Cannot book a tour that has already started. Please try again.");
                             continue;
                         }
-                        if (tour.CreatedByUserId != currentUser.Id)
-                        {
-                            Console.WriteLine("You do not have permission to book this tour. Please try again.");
-                            continue;
-                        }
                         if (tour.IsDeleted)
                         {
                             Console.WriteLine("This tour has been deleted. Select another tour.");
@@ -267,7 +262,40 @@ namespace TourProject.Controllers
                         Console.WriteLine("Invalid input. Please enter a valid integer for Booking ID.");
                     }
                 }
+                Console.WriteLine($"Tour id: {existingBooking.TourId}, Seat Count: {existingBooking.SeatCount}, Total Price: {existingBooking.TotalPrice}");
+                while (true)
+                {
+                    Console.WriteLine("1. Change seat count");
+                    Console.WriteLine("2. Move booking to another tour and cancel the current one");
+                    Console.Write("Choose an option: ");
+
+                    string? choice = Console.ReadLine()?.Trim();
+
+                    if (choice == "1")
+                    {
+                        break;
+                    }
+
+                    if (choice == "2")
+                    {
+                        Console.Write("Enter new Tour ID: ");
+
+                        if (!int.TryParse(Console.ReadLine(), out int newTourId) || newTourId <= 0)
+                        {
+                            Console.WriteLine("Enter a positive Tour ID.");
+                            continue;
+                        }
+
+                        _bookingService.MoveBooking(id, newTourId, currentUser.Id);
+                        Console.WriteLine("Booking moved successfully.");
+                        return;
+                    }
+
+                    Console.WriteLine("Invalid choice. Please enter 1 or 2.");
+                }
+
                 int newSeatCount;
+                // Mövcud yer sayı oxuma dövrün buradan davam edir.
                 decimal newTotalPrice;
                 while (true)
                 {

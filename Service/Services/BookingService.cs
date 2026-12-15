@@ -134,6 +134,61 @@ namespace Service.Services
             _unitOfWork.BookingRepository.Update(existingBooking);
             _unitOfWork.SaveChange();
         }
+        public void MoveBooking(int bookingId, int newTourId, int userId)
+        {
+            var existingBooking = _unitOfWork.BookingRepository.GetById(bookingId);
+
+            if (existingBooking is null || existingBooking.UserId != userId)
+            {
+                throw new InvalidOperationException(
+                    "Booking not found or you do not have permission.");
+            }
+
+            if (existingBooking.Status != Status.Active)
+            {
+                throw new InvalidOperationException("Only active bookings can be moved.");
+            }
+
+            if (existingBooking.TourId == newTourId)
+            {
+                throw new InvalidOperationException("Please choose a different tour.");
+            }
+
+            var newTour = _unitOfWork.TourRepository.GetById(newTourId);
+
+            if (newTour is null || newTour.IsDeleted || newTour.StartDate <= DateTime.Now)
+            {
+                throw new InvalidOperationException("The selected tour is unavailable.");
+            }
+
+            if (HasActiveBooking(userId, newTourId))
+            {
+                throw new InvalidOperationException(
+                    "You already have an active booking for this tour.");
+            }
+
+            int availableSeats = newTour.Capacity - GetBookedSeatsCount(newTourId, 0);
+
+            if (existingBooking.SeatCount > availableSeats)
+            {
+                throw new InvalidOperationException(
+                    $"Only {availableSeats} seats are available on the selected tour.");
+            }
+
+            var newBooking = new Booking
+            {
+                TourId = newTourId,
+                UserId = userId,
+                CustomerName = existingBooking.CustomerName,
+                SeatCount = existingBooking.SeatCount,
+                TotalPrice = newTour.Price * existingBooking.SeatCount,
+                Status = Status.Active
+            };
+
+            existingBooking.Status = Status.Cancelled;
+            _unitOfWork.BookingRepository.Add(newBooking);
+            _unitOfWork.SaveChange();
+        }
         public int GetBookedSeatsCount(int tourId, int bookingId)
         {
             return _unitOfWork.BookingRepository.GetBookedSeatsCount(tourId, bookingId);

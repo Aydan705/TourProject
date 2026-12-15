@@ -6,6 +6,7 @@ namespace Service.Services.IServices
     {
         void AddBooking(Booking booking);
         void UpdateBooking(int? id, Booking booking);
+        void MoveBooking(int bookingId, int newTourId, int userId);
         void CancelBooking(int? id);
         void ActivateBooking(int? id);
         List<Booking> GetAllBookings(params string[] includes);
