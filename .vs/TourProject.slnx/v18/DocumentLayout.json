@@ -3,6 +3,26 @@
   "WorkspaceRootPath": "C:\\Users\\Asus Vivobook\\Desktop\\ORMProject\\TourProject\\",
   "Documents": [
     {
+      "AbsoluteMoniker": "D:0:0:{CE8F3387-4CAB-64ED-80E3-18319C5DCD81}|Repository\\Repository.csproj|c:\\users\\asus vivobook\\desktop\\ormproject\\tourproject\\repository\\repositories\\bookingrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{CE8F3387-4CAB-64ED-80E3-18319C5DCD81}|Repository\\Repository.csproj|solutionrelative:repository\\repositories\\bookingrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{CE8F3387-4CAB-64ED-80E3-18319C5DCD81}|Repository\\Repository.csproj|c:\\users\\asus vivobook\\desktop\\ormproject\\tourproject\\repository\\repositories\\irepositories\\ibookingrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{CE8F3387-4CAB-64ED-80E3-18319C5DCD81}|Repository\\Repository.csproj|solutionrelative:repository\\repositories\\irepositories\\ibookingrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{02B79BC5-153E-2FD9-CAE3-8149E0D9044F}|Service\\Service.csproj|c:\\users\\asus vivobook\\desktop\\ormproject\\tourproject\\service\\services\\bookingservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{02B79BC5-153E-2FD9-CAE3-8149E0D9044F}|Service\\Service.csproj|solutionrelative:service\\services\\bookingservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8DF1B821-CB2D-9792-A865-BA831A5F9ED6}|TourProject\\TourProject.csproj|c:\\users\\asus vivobook\\desktop\\ormproject\\tourproject\\tourproject\\controllers\\tourcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8DF1B821-CB2D-9792-A865-BA831A5F9ED6}|TourProject\\TourProject.csproj|solutionrelative:tourproject\\controllers\\tourcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\Asus Vivobook\\AppData\\Local\\Temp\\~vsolmbpppp.sql||{CC5D8DF0-88F4-4BB2-9DBB-B48CEE65C30A}|",
+      "UntitledItemName": "SQLQuery1.sql"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{E528BBC3-1C26-8C35-F682-23718816ADCD}|Domain\\Domain.csproj|c:\\users\\asus vivobook\\desktop\\ormproject\\tourproject\\domain\\entities\\user.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{E528BBC3-1C26-8C35-F682-23718816ADCD}|Domain\\Domain.csproj|solutionrelative:domain\\entities\\user.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
@@ -31,20 +51,8 @@
       "RelativeMoniker": "D:0:0:{CE8F3387-4CAB-64ED-80E3-18319C5DCD81}|Repository\\Repository.csproj|solutionrelative:repository\\repositories\\baserepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{CE8F3387-4CAB-64ED-80E3-18319C5DCD81}|Repository\\Repository.csproj|c:\\users\\asus vivobook\\desktop\\ormproject\\tourproject\\repository\\repositories\\irepositories\\ibookingrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{CE8F3387-4CAB-64ED-80E3-18319C5DCD81}|Repository\\Repository.csproj|solutionrelative:repository\\repositories\\irepositories\\ibookingrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{CE8F3387-4CAB-64ED-80E3-18319C5DCD81}|Repository\\Repository.csproj|c:\\users\\asus vivobook\\desktop\\ormproject\\tourproject\\repository\\repositories\\bookingrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{CE8F3387-4CAB-64ED-80E3-18319C5DCD81}|Repository\\Repository.csproj|solutionrelative:repository\\repositories\\bookingrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{02B79BC5-153E-2FD9-CAE3-8149E0D9044F}|Service\\Service.csproj|c:\\users\\asus vivobook\\desktop\\ormproject\\tourproject\\service\\services\\iservices\\ibookingservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{02B79BC5-153E-2FD9-CAE3-8149E0D9044F}|Service\\Service.csproj|solutionrelative:service\\services\\iservices\\ibookingservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{02B79BC5-153E-2FD9-CAE3-8149E0D9044F}|Service\\Service.csproj|c:\\users\\asus vivobook\\desktop\\ormproject\\tourproject\\service\\services\\bookingservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{02B79BC5-153E-2FD9-CAE3-8149E0D9044F}|Service\\Service.csproj|solutionrelative:service\\services\\bookingservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{8DF1B821-CB2D-9792-A865-BA831A5F9ED6}|TourProject\\TourProject.csproj|c:\\users\\asus vivobook\\desktop\\ormproject\\tourproject\\tourproject\\controllers\\bookingcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -63,10 +71,6 @@
       "RelativeMoniker": "D:0:0:{02B79BC5-153E-2FD9-CAE3-8149E0D9044F}|Service\\Service.csproj|solutionrelative:service\\services\\userservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{8DF1B821-CB2D-9792-A865-BA831A5F9ED6}|TourProject\\TourProject.csproj|c:\\users\\asus vivobook\\desktop\\ormproject\\tourproject\\tourproject\\controllers\\tourcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{8DF1B821-CB2D-9792-A865-BA831A5F9ED6}|TourProject\\TourProject.csproj|solutionrelative:tourproject\\controllers\\tourcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{02B79BC5-153E-2FD9-CAE3-8149E0D9044F}|Service\\Service.csproj|c:\\users\\asus vivobook\\desktop\\ormproject\\tourproject\\service\\services\\iservices\\iuserservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{02B79BC5-153E-2FD9-CAE3-8149E0D9044F}|Service\\Service.csproj|solutionrelative:service\\services\\iservices\\iuserservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
@@ -81,6 +85,14 @@
     {
       "AbsoluteMoniker": "D:0:0:{CE8F3387-4CAB-64ED-80E3-18319C5DCD81}|Repository\\Repository.csproj|c:\\users\\asus vivobook\\desktop\\ormproject\\tourproject\\repository\\repositories\\irepositories\\iuserrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{CE8F3387-4CAB-64ED-80E3-18319C5DCD81}|Repository\\Repository.csproj|solutionrelative:repository\\repositories\\irepositories\\iuserrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\Asus Vivobook\\AppData\\Local\\Temp\\~vsolmbpppp.sql||{CC5D8DF0-88F4-4BB2-9DBB-B48CEE65C30A}|CodeFrame",
+      "UntitledItemName": "SQLQuery1.sql"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\Asus Vivobook\\AppData\\Local\\Temp\\~vsolmbpppp.sql||{CC5D8DF0-88F4-4BB2-9DBB-B48CEE65C30A}|ResultFrame",
+      "UntitledItemName": "SQLQuery1.sql"
     }
   ],
   "DocumentGroupContainers": [
@@ -90,53 +102,23 @@
       "DocumentGroups": [
         {
           "DockedWidth": 451,
-          "SelectedChildIndex": 7,
+          "SelectedChildIndex": 4,
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "BaseEntity.cs",
-              "DocumentMoniker": "C:\\Users\\Asus Vivobook\\Desktop\\ORMProject\\TourProject\\Domain\\Entities\\BaseEntity.cs",
-              "RelativeDocumentMoniker": "Domain\\Entities\\BaseEntity.cs",
-              "ToolTip": "C:\\Users\\Asus Vivobook\\Desktop\\ORMProject\\TourProject\\Domain\\Entities\\BaseEntity.cs",
-              "RelativeToolTip": "Domain\\Entities\\BaseEntity.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-15T12:33:34.046Z",
-              "EditorCaption": "",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 2,
-              "Title": "Booking.cs",
-              "DocumentMoniker": "C:\\Users\\Asus Vivobook\\Desktop\\ORMProject\\TourProject\\Domain\\Entities\\Booking.cs",
-              "RelativeDocumentMoniker": "Domain\\Entities\\Booking.cs",
-              "ToolTip": "C:\\Users\\Asus Vivobook\\Desktop\\ORMProject\\TourProject\\Domain\\Entities\\Booking.cs",
-              "RelativeToolTip": "Domain\\Entities\\Booking.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAA8AAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-15T12:33:28.347Z",
-              "EditorCaption": "",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 3,
-              "Title": "Tour.cs",
-              "DocumentMoniker": "C:\\Users\\Asus Vivobook\\Desktop\\ORMProject\\TourProject\\Domain\\Entities\\Tour.cs",
-              "RelativeDocumentMoniker": "Domain\\Entities\\Tour.cs",
-              "ToolTip": "C:\\Users\\Asus Vivobook\\Desktop\\ORMProject\\TourProject\\Domain\\Entities\\Tour.cs",
-              "RelativeToolTip": "Domain\\Entities\\Tour.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAMAAAAFAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-15T12:33:18.804Z",
-              "EditorCaption": "",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
               "DocumentIndex": 4,
+              "Title": "SQLQuery1.sql ",
+              "DocumentMoniker": "C:\\Users\\Asus Vivobook\\AppData\\Local\\Temp\\~vsolmbpppp.sql",
+              "RelativeDocumentMoniker": "..\\..\\..\\AppData\\Local\\Temp\\~vsolmbpppp.sql",
+              "ToolTip": "SQLQuery1.sql *",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000826|",
+              "WhenOpened": "2026-12-15T12:52:45.506Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2 "
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
               "Title": "UnitOfWork.cs",
               "DocumentMoniker": "C:\\Users\\Asus Vivobook\\Desktop\\ORMProject\\TourProject\\Repository\\Repositories\\UnitOfWork.cs",
               "RelativeDocumentMoniker": "Repository\\Repositories\\UnitOfWork.cs",
@@ -145,12 +127,11 @@
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAAvAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-15T12:33:08.353Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 5,
+              "DocumentIndex": 10,
               "Title": "IBaseRepository.cs",
               "DocumentMoniker": "C:\\Users\\Asus Vivobook\\Desktop\\ORMProject\\TourProject\\Repository\\Repositories\\IRepositories\\IBaseRepository.cs",
               "RelativeDocumentMoniker": "Repository\\Repositories\\IRepositories\\IBaseRepository.cs",
@@ -159,18 +140,17 @@
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAAxAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-15T12:32:59.184Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 7,
+              "DocumentIndex": 1,
               "Title": "IBookingRepository.cs",
               "DocumentMoniker": "C:\\Users\\Asus Vivobook\\Desktop\\ORMProject\\TourProject\\Repository\\Repositories\\IRepositories\\IBookingRepository.cs",
               "RelativeDocumentMoniker": "Repository\\Repositories\\IRepositories\\IBookingRepository.cs",
               "ToolTip": "C:\\Users\\Asus Vivobook\\Desktop\\ORMProject\\TourProject\\Repository\\Repositories\\IRepositories\\IBookingRepository.cs",
               "RelativeToolTip": "Repository\\Repositories\\IRepositories\\IBookingRepository.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAA7AAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAABWAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-15T12:32:13.037Z",
               "EditorCaption": "",
@@ -178,13 +158,13 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 8,
+              "DocumentIndex": 0,
               "Title": "BookingRepository.cs",
               "DocumentMoniker": "C:\\Users\\Asus Vivobook\\Desktop\\ORMProject\\TourProject\\Repository\\Repositories\\BookingRepository.cs",
               "RelativeDocumentMoniker": "Repository\\Repositories\\BookingRepository.cs",
               "ToolTip": "C:\\Users\\Asus Vivobook\\Desktop\\ORMProject\\TourProject\\Repository\\Repositories\\BookingRepository.cs",
               "RelativeToolTip": "Repository\\Repositories\\BookingRepository.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAABAAAAAAAAAAAADwvy4AAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-15T12:32:06.343Z",
               "EditorCaption": "",
@@ -192,7 +172,74 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
+              "DocumentIndex": 3,
+              "Title": "TourController.cs",
+              "DocumentMoniker": "C:\\Users\\Asus Vivobook\\Desktop\\ORMProject\\TourProject\\TourProject\\Controllers\\TourController.cs",
+              "RelativeDocumentMoniker": "TourProject\\Controllers\\TourController.cs",
+              "ToolTip": "C:\\Users\\Asus Vivobook\\Desktop\\ORMProject\\TourProject\\TourProject\\Controllers\\TourController.cs",
+              "RelativeToolTip": "TourProject\\Controllers\\TourController.cs",
+              "ViewState": "AgIAAA0AAAAAAAAAAAAQwBMBAAAwAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-15T12:25:54.198Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "BookingService.cs",
+              "DocumentMoniker": "C:\\Users\\Asus Vivobook\\Desktop\\ORMProject\\TourProject\\Service\\Services\\BookingService.cs",
+              "RelativeDocumentMoniker": "Service\\Services\\BookingService.cs",
+              "ToolTip": "C:\\Users\\Asus Vivobook\\Desktop\\ORMProject\\TourProject\\Service\\Services\\BookingService.cs",
+              "RelativeToolTip": "Service\\Services\\BookingService.cs",
+              "ViewState": "AgIAAAgAAAAAAAAAAAAAwCgAAAAqAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-14T20:06:51.868Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "Tour.cs",
+              "DocumentMoniker": "C:\\Users\\Asus Vivobook\\Desktop\\ORMProject\\TourProject\\Domain\\Entities\\Tour.cs",
+              "RelativeDocumentMoniker": "Domain\\Entities\\Tour.cs",
+              "ToolTip": "C:\\Users\\Asus Vivobook\\Desktop\\ORMProject\\TourProject\\Domain\\Entities\\Tour.cs",
+              "RelativeToolTip": "Domain\\Entities\\Tour.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAMAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-15T12:33:18.804Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "Booking.cs",
+              "DocumentMoniker": "C:\\Users\\Asus Vivobook\\Desktop\\ORMProject\\TourProject\\Domain\\Entities\\Booking.cs",
+              "RelativeDocumentMoniker": "Domain\\Entities\\Booking.cs",
+              "ToolTip": "C:\\Users\\Asus Vivobook\\Desktop\\ORMProject\\TourProject\\Domain\\Entities\\Booking.cs",
+              "RelativeToolTip": "Domain\\Entities\\Booking.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAA8AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-15T12:33:28.347Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "BaseEntity.cs",
+              "DocumentMoniker": "C:\\Users\\Asus Vivobook\\Desktop\\ORMProject\\TourProject\\Domain\\Entities\\BaseEntity.cs",
+              "RelativeDocumentMoniker": "Domain\\Entities\\BaseEntity.cs",
+              "ToolTip": "C:\\Users\\Asus Vivobook\\Desktop\\ORMProject\\TourProject\\Domain\\Entities\\BaseEntity.cs",
+              "RelativeToolTip": "Domain\\Entities\\BaseEntity.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-15T12:33:34.046Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
               "Title": "User.cs",
               "DocumentMoniker": "C:\\Users\\Asus Vivobook\\Desktop\\ORMProject\\TourProject\\Domain\\Entities\\User.cs",
               "RelativeDocumentMoniker": "Domain\\Entities\\User.cs",
@@ -206,7 +253,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 9,
+              "DocumentIndex": 12,
               "Title": "IBookingService.cs",
               "DocumentMoniker": "C:\\Users\\Asus Vivobook\\Desktop\\ORMProject\\TourProject\\Service\\Services\\IServices\\IBookingService.cs",
               "RelativeDocumentMoniker": "Service\\Services\\IServices\\IBookingService.cs",
@@ -215,12 +262,11 @@
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAAIAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-15T12:31:52.91Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 12,
+              "DocumentIndex": 14,
               "Title": "ITourService.cs",
               "DocumentMoniker": "C:\\Users\\Asus Vivobook\\Desktop\\ORMProject\\TourProject\\Service\\Services\\IServices\\ITourService.cs",
               "RelativeDocumentMoniker": "Service\\Services\\IServices\\ITourService.cs",
@@ -229,12 +275,11 @@
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAABQAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-15T12:29:02.588Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 13,
+              "DocumentIndex": 15,
               "Title": "TourService.cs",
               "DocumentMoniker": "C:\\Users\\Asus Vivobook\\Desktop\\ORMProject\\TourProject\\Service\\Services\\TourService.cs",
               "RelativeDocumentMoniker": "Service\\Services\\TourService.cs",
@@ -243,12 +288,11 @@
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAG4AAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-15T12:27:51.586Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 14,
+              "DocumentIndex": 16,
               "Title": "UserService.cs",
               "DocumentMoniker": "C:\\Users\\Asus Vivobook\\Desktop\\ORMProject\\TourProject\\Service\\Services\\UserService.cs",
               "RelativeDocumentMoniker": "Service\\Services\\UserService.cs",
@@ -257,12 +301,11 @@
               "ViewState": "AgIAAAAAAAAAAAAAAAAAADAAAAAJAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-15T07:02:38.687Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 6,
+              "DocumentIndex": 11,
               "Title": "BaseRepository.cs",
               "DocumentMoniker": "C:\\Users\\Asus Vivobook\\Desktop\\ORMProject\\TourProject\\Repository\\Repositories\\BaseRepository.cs",
               "RelativeDocumentMoniker": "Repository\\Repositories\\BaseRepository.cs",
@@ -271,26 +314,11 @@
               "ViewState": "AgIAABoAAAAAAAAAAAA9wDAAAAAiAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-15T08:18:28.65Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 15,
-              "Title": "TourController.cs",
-              "DocumentMoniker": "C:\\Users\\Asus Vivobook\\Desktop\\ORMProject\\TourProject\\TourProject\\Controllers\\TourController.cs",
-              "RelativeDocumentMoniker": "TourProject\\Controllers\\TourController.cs",
-              "ToolTip": "C:\\Users\\Asus Vivobook\\Desktop\\ORMProject\\TourProject\\TourProject\\Controllers\\TourController.cs",
-              "RelativeToolTip": "TourProject\\Controllers\\TourController.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAKsAAAAxAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-15T12:25:54.198Z",
-              "EditorCaption": "",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 16,
+              "DocumentIndex": 17,
               "Title": "IUserService.cs",
               "DocumentMoniker": "C:\\Users\\Asus Vivobook\\Desktop\\ORMProject\\TourProject\\Service\\Services\\IServices\\IUserService.cs",
               "RelativeDocumentMoniker": "Service\\Services\\IServices\\IUserService.cs",
@@ -299,12 +327,11 @@
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAABAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-15T04:55:06.886Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 11,
+              "DocumentIndex": 13,
               "Title": "BookingController.cs",
               "DocumentMoniker": "C:\\Users\\Asus Vivobook\\Desktop\\ORMProject\\TourProject\\TourProject\\Controllers\\BookingController.cs",
               "RelativeDocumentMoniker": "TourProject\\Controllers\\BookingController.cs",
@@ -313,26 +340,11 @@
               "ViewState": "AgIAAA4AAAAAAAAAAAAgwFMBAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-14T19:52:43.695Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 10,
-              "Title": "BookingService.cs",
-              "DocumentMoniker": "C:\\Users\\Asus Vivobook\\Desktop\\ORMProject\\TourProject\\Service\\Services\\BookingService.cs",
-              "RelativeDocumentMoniker": "Service\\Services\\BookingService.cs",
-              "ToolTip": "C:\\Users\\Asus Vivobook\\Desktop\\ORMProject\\TourProject\\Service\\Services\\BookingService.cs",
-              "RelativeToolTip": "Service\\Services\\BookingService.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAJcAAAAJAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-14T20:06:51.868Z",
-              "EditorCaption": "",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 18,
+              "DocumentIndex": 19,
               "Title": "UserController.cs",
               "DocumentMoniker": "C:\\Users\\Asus Vivobook\\Desktop\\ORMProject\\TourProject\\TourProject\\Controllers\\UserController.cs",
               "RelativeDocumentMoniker": "TourProject\\Controllers\\UserController.cs",
@@ -341,12 +353,11 @@
               "ViewState": "AgIAAGsBAAAAAAAAAAAswHcBAAARAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-15T06:57:40.471Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 17,
+              "DocumentIndex": 18,
               "Title": "UserRepository.cs",
               "DocumentMoniker": "C:\\Users\\Asus Vivobook\\Desktop\\ORMProject\\TourProject\\Repository\\Repositories\\UserRepository.cs",
               "RelativeDocumentMoniker": "Repository\\Repositories\\UserRepository.cs",
@@ -355,12 +366,11 @@
               "ViewState": "AgIAAAAAAAAAAAAAAAAAABUAAAAJAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-15T04:50:02.045Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 19,
+              "DocumentIndex": 20,
               "Title": "IUserRepository.cs",
               "DocumentMoniker": "C:\\Users\\Asus Vivobook\\Desktop\\ORMProject\\TourProject\\Repository\\Repositories\\IRepositories\\IUserRepository.cs",
               "RelativeDocumentMoniker": "Repository\\Repositories\\IRepositories\\IUserRepository.cs",
@@ -369,7 +379,6 @@
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAAlAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-15T04:49:41.223Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             }
           ]

@@ -27,13 +27,12 @@ namespace TourProject.Controllers
                 {
                     Console.Write("Enter tour name: ");
                     name = Console.ReadLine();
-                    name = name?.Trim();
-                    name = string.Join(" ", name.Split(new[] { ' ', '\t' }, StringSplitOptions.RemoveEmptyEntries));
                     if (string.IsNullOrWhiteSpace(name))
                     {
                         Console.WriteLine("Tour name cannot be empty. Please try again.");
                         continue;
                     }
+                    name = string.Join(" ", name.Trim().Split(new[] { ' ', '\t' }, StringSplitOptions.RemoveEmptyEntries));
                     if (name.Any(char.IsDigit))
                     {
                         Console.WriteLine("Tour name cannot contain numbers. Please try again.");
@@ -52,13 +51,12 @@ namespace TourProject.Controllers
                 {
                     Console.Write("Enter destination: ");
                     destination = Console.ReadLine();
-                    destination = destination?.Trim();
-                    destination = string.Join(" ", destination.Split(new[] { ' ', '\t' }, StringSplitOptions.RemoveEmptyEntries));
                     if (string.IsNullOrWhiteSpace(destination))
                     {
                         Console.WriteLine("Destination cannot be empty. Please try again.");
                         continue;
                     }
+                    destination = string.Join(" ", destination.Trim().Split(new[] { ' ', '\t' }, StringSplitOptions.RemoveEmptyEntries));
                     if (destination.Any(char.IsDigit))
                     {
                         Console.WriteLine("Destination cannot contain numbers. Please try again.");
@@ -319,14 +317,13 @@ namespace TourProject.Controllers
                 {
                     Console.Write("Enter new tour name: ");
                     name = Console.ReadLine();
-                    name = name?.Trim();
-                    name = string.Join(" ", name.Split(new[] { ' ', '\t' }, StringSplitOptions.RemoveEmptyEntries));
                     if (string.IsNullOrWhiteSpace(name))
                     {
                         Console.WriteLine("No changes made.");
                         name = existingTour.Name;
                         break;
                     }
+                    name = string.Join(" ", name.Trim().Split(new[] { ' ', '\t' }, StringSplitOptions.RemoveEmptyEntries));
                     if (name.Any(char.IsDigit))
                     {
                         Console.WriteLine("Tour name cannot contain numbers. Please try again.");
@@ -346,14 +343,13 @@ namespace TourProject.Controllers
                 {
                     Console.Write("Enter new destination: ");
                     destination = Console.ReadLine();
-                    destination = destination?.Trim();
-                    destination = string.Join(" ", destination.Split(new[] { ' ', '\t' }, StringSplitOptions.RemoveEmptyEntries));
                     if (string.IsNullOrWhiteSpace(destination))
                     {
                         Console.WriteLine("No changes made.");
                         destination = existingTour.Destination;
                         break;
                     }
+                    destination = string.Join(" ", destination.Trim().Split(new[] { ' ', '\t' }, StringSplitOptions.RemoveEmptyEntries));
                     if (destination.Any(char.IsDigit))
                     {
                         Console.WriteLine("Destination cannot contain numbers. Please try again.");
@@ -432,14 +428,13 @@ namespace TourProject.Controllers
                 {
                     Console.Write("Enter new start date (yyyy-MM-dd): ");
                     string? startDateInput = Console.ReadLine();
-                    startDateInput = startDateInput.Trim();
                     if (string.IsNullOrWhiteSpace(startDateInput))
                     {
                         Console.WriteLine("No changes made.");
                         startDate = existingTour.StartDate;
                         break;
                     }
-                    if (DateTime.TryParse(startDateInput, out DateTime parsedStartDate))
+                    if (DateTime.TryParse(startDateInput.Trim(), out DateTime parsedStartDate))
                     {
                         if (parsedStartDate < DateTime.Now)
                         {

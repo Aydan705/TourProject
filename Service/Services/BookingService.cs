@@ -53,7 +53,7 @@ namespace Service.Services
             {
                 throw new InvalidOperationException("Booking is already cancelled.");
             }
-            _unitOfWork.BookingRepository.CancelBooking(id);
+            booking.Status = Status.Cancelled;
             _unitOfWork.SaveChange();
         }
         public void ActivateBooking(int? id)
@@ -75,7 +75,7 @@ namespace Service.Services
             {
                 throw new InvalidOperationException("Booking is already active.");
             }
-            _unitOfWork.BookingRepository.ActivateBooking(id);
+            booking.Status = Status.Active;
             _unitOfWork.SaveChange();
         }
         public List<Booking> GetAllBookings(params string[] includes)

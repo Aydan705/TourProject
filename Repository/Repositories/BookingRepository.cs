@@ -25,18 +25,6 @@ namespace Repository.Repositories
                 .Where(b => b.TourId == tourId && b.Status == Status.Active && b.Id != bookingId)
                 .Sum(b => b.SeatCount);
         }
-        public void CancelBooking(int? id)
-        {
-            var booking = _context.Bookings.FirstOrDefault(b => b.Id == id);
-            booking.Status = Status.Cancelled;
-            _context.SaveChanges();
-        }
-        public void ActivateBooking(int? id)
-        {
-            var booking = _context.Bookings.FirstOrDefault(b => b.Id == id);
-            booking.Status = Status.Active;
-            _context.SaveChanges();
-        }
         public List<Booking> GetBookingsByUserId(User currentUser, params string[] includes)
         {
             IQueryable<Booking> query = _context.Bookings
