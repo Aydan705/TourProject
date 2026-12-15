@@ -201,14 +201,6 @@ namespace TourProject.Controllers
                         Console.WriteLine("Invalid ID format. Please enter a valid integer.");
                     }
                 }
-                
-                //var tour = _tourService.GetTourById(id);
-                //if (tour == null)
-                //{
-                //    Console.WriteLine($"No tour found with ID {id}.");
-                //    return;
-                //}
-                //Console.WriteLine($"Id: {tour.Id}, Name: {tour.Name}, Destination: {tour.Destination}, Start Date: {tour.StartDate.ToShortDateString()}, Price: {tour.Price:C}, Capacity: {tour.Capacity}");
             }
             catch (Exception ex)
             {
@@ -241,48 +233,6 @@ namespace TourProject.Controllers
                 Console.WriteLine($"An error occurred while retrieving active tours: {ex.Message}");
             }
         }
-        //public void DeleteTour(User currentUser)
-        //{
-        //    try
-        //    {
-        //        int id;
-        //        while (true)
-        //        {
-        //            Console.Write("Enter tour ID to delete: ");
-        //            string? idInput = Console.ReadLine();
-        //            if (int.TryParse(idInput, out id))
-        //            {
-        //                if (id <= 0)
-        //                {
-        //                    Console.WriteLine("ID must be a positive integer. Please try again.");
-        //                    continue;
-        //                }
-        //                break;
-        //            }
-        //            else
-        //            {
-        //                Console.WriteLine("Invalid ID format. Please enter a valid integer.");
-        //            }
-        //        }
-        //        var tour = _tourService.GetTourById(id);
-        //        if (tour == null)
-        //        {
-        //            Console.WriteLine($"No tour found with ID {id}.");
-        //            return;
-        //        }
-        //        if (tour.CreatedByUserId != currentUser.Id)
-        //        {
-        //            Console.WriteLine("You are not the creator of this tour.");
-        //            return;
-        //        }
-        //        _tourService.DeleteTour(tour.Id);
-        //        Console.WriteLine($"Tour with ID {id} has been deleted successfully.");
-        //    }
-        //    catch (Exception ex)
-        //    {
-        //        Console.WriteLine($"An error occurred while deleting the tour: {ex.Message}");
-        //    }
-        //}
         public void SoftDeleteTour(User currentUser)
         {
             try

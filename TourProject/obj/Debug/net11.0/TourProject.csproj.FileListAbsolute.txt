@@ -153,3 +153,10 @@ C:\Users\Asus Vivobook\Desktop\ORMProject\TourProject\TourProject\bin\Debug\net1
 C:\Users\Asus Vivobook\Desktop\ORMProject\TourProject\TourProject\bin\Debug\net11.0\runtimes\win\lib\net9.0\System.Diagnostics.EventLog.Messages.dll
 C:\Users\Asus Vivobook\Desktop\ORMProject\TourProject\TourProject\bin\Debug\net11.0\runtimes\win\lib\net9.0\System.Diagnostics.EventLog.dll
 C:\Users\Asus Vivobook\Desktop\ORMProject\TourProject\TourProject\bin\Debug\net11.0\runtimes\win\lib\net11.0\System.Security.Cryptography.Pkcs.dll
+C:\Users\Asus Vivobook\Desktop\ORMProject\TourProject\TourProject\bin\Debug\net11.0\Microsoft.AspNetCore.Cryptography.Internal.dll
+C:\Users\Asus Vivobook\Desktop\ORMProject\TourProject\TourProject\bin\Debug\net11.0\Microsoft.AspNetCore.Cryptography.KeyDerivation.dll
+C:\Users\Asus Vivobook\Desktop\ORMProject\TourProject\TourProject\bin\Debug\net11.0\Microsoft.Extensions.Configuration.dll
+C:\Users\Asus Vivobook\Desktop\ORMProject\TourProject\TourProject\bin\Debug\net11.0\Microsoft.Extensions.Configuration.Binder.dll
+C:\Users\Asus Vivobook\Desktop\ORMProject\TourProject\TourProject\bin\Debug\net11.0\Microsoft.Extensions.Diagnostics.dll
+C:\Users\Asus Vivobook\Desktop\ORMProject\TourProject\TourProject\bin\Debug\net11.0\Microsoft.Extensions.Identity.Core.dll
+C:\Users\Asus Vivobook\Desktop\ORMProject\TourProject\TourProject\bin\Debug\net11.0\Microsoft.Extensions.Options.ConfigurationExtensions.dll

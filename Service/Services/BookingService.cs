@@ -24,9 +24,6 @@ namespace Service.Services
             {
                 throw new InvalidOperationException("You already have an active booking for this tour.");
             }
-            //if (tour.Capacity is null)
-            //    throw new InvalidOperationException("Capacity is not set.");
-
             int bookedSeats = GetBookedSeatsCount(booking.TourId, booking.Id);
 
             int availableSeats = tour.Capacity - bookedSeats;
@@ -85,12 +82,6 @@ namespace Service.Services
         {
             return _unitOfWork.BookingRepository.GetAll(includes);
         }
-
-        //public List<Booking> GetAllBookingsWith()
-        //{
-        //    return _unitOfWork.BookingRepository.GetAllWith();
-        //}
-
         public Booking? GetBookingById(int? id, params string[] includes)
         {
             if(id is null)
@@ -104,7 +95,6 @@ namespace Service.Services
             }
             return booking;
         }
-
         public void UpdateBooking(int? id, Booking booking)
         {
             if (id is null)
@@ -144,8 +134,7 @@ namespace Service.Services
             _unitOfWork.BookingRepository.Update(existingBooking);
             _unitOfWork.SaveChange();
         }
-
-        public int GetBookedSeatsCount(int tourId, int bookingId)//tutulmus yerler sayisi
+        public int GetBookedSeatsCount(int tourId, int bookingId)
         {
             return _unitOfWork.BookingRepository.GetBookedSeatsCount(tourId, bookingId);
         }
@@ -161,7 +150,6 @@ namespace Service.Services
             }
             return _unitOfWork.BookingRepository.HasActiveBooking(userId, tourId);
         }
-
         public List<Booking> GetBookingsByUserId(User currentUser, params string[] includes)
         {
             if(currentUser is null)

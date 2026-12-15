@@ -9,7 +9,6 @@ namespace Repository.Repositories
     {
         private readonly AppDbContext _context;
         private readonly DbSet<T> _dbSet;
-        //public BaseRepository(AppDbContext context)
         public BaseRepository(AppDbContext context)
         {
             _context = context;
@@ -18,13 +17,11 @@ namespace Repository.Repositories
         public void Add(T entity)
         {
             _context.Add(entity);
-            //_context.SaveChanges();
         }
 
         public void Delete(T entity)
         {
             _context.Remove(entity);
-            //_context.SaveChanges();
         }
 
         public List<T> GetAll(params string[] includes)
@@ -36,11 +33,6 @@ namespace Repository.Repositories
             }
             return query.ToList();
         }
-
-        //public List<T> GetAllWith()
-        //{
-        //    return _dbSet.ToList();
-        //}
 
         public T? GetById(int id, params string[] includes)
         {
@@ -55,7 +47,6 @@ namespace Repository.Repositories
         public void Update(T entity)
         {
             _dbSet.Update(entity);
-            //_context.SaveChanges();
         }
     }
 }

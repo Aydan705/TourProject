@@ -25,6 +25,7 @@ namespace TourProject.Controllers
             {
                 
                 int tourId;
+                Tour? tour;
                 while (true)
                 {
                     Console.Write("Enter Tour ID: ");
@@ -35,7 +36,7 @@ namespace TourProject.Controllers
                             Console.WriteLine("Tour ID must be a positive integer. Please try again.");
                             continue;
                         }
-                        var tour = _tourService.GetTourById(id);
+                        tour = _tourService.GetTourById(id);
                         if(tour == null)
                         {
                             Console.WriteLine("Tour not found. Please try again.");
@@ -73,6 +74,7 @@ namespace TourProject.Controllers
                 while (true)
                 {
                     Console.Write("Enter Seat Count: ");
+
                     if (int.TryParse(Console.ReadLine(), out int count))
                     {
                         if (count <= 0)
@@ -80,9 +82,12 @@ namespace TourProject.Controllers
                             Console.WriteLine("Seat count must be a positive integer. Please try again.");
                             continue;
                         }
-                        if(_tourService.GetTourById(tourId).Capacity < count)
+                        int bookedSeats = _bookingService.GetBookedSeatsCount(tour.Id, 0);
+                        int availableSeats = tour.Capacity - bookedSeats;
+
+                        if (count > availableSeats)
                         {
-                            Console.WriteLine($"Not enough seats available. The tour has only {_tourService.GetTourById(tourId).Capacity} seats left. Please try again.");
+                            Console.WriteLine($"Only {availableSeats} seats are available. Please try again.");
                             continue;
                         }
                         seatCount = count;
@@ -93,8 +98,6 @@ namespace TourProject.Controllers
                         Console.WriteLine("Invalid input. Please enter a valid integer for Seat Count.");
                     }
                 }
-                //Tour? tour = _tourService.GetTourById(TourId);
-                //booking.TourId = (int)TourId;
                 Booking booking = new Booking
                 {
                     TourId = tourId,
@@ -205,7 +208,6 @@ namespace TourProject.Controllers
                     {
                         Console.WriteLine($"Booking ID: {booking.Id}, Tour ID: {booking.TourId}, Customer Name: {booking.CustomerName}, Seat Count: {booking.SeatCount}, Status: {booking.Status}, Tour Name: {booking.Tour.Name}");
                     }
-                    //Console.WriteLine($"Booking ID: {booking.Id}, Tour ID: {booking.TourId}, User ID: {booking.UserId}, Customer Name: {booking.CustomerName}, Seat Count: {booking.SeatCount}, Status: {booking.Status}");
                 }
             }
             catch (Exception ex)
@@ -284,11 +286,14 @@ namespace TourProject.Controllers
                             Console.WriteLine("Seat count must be a positive integer. Please try again.");
                             continue;
                         }
-                        //var existingBooking = _bookingService.GetBookingById(id);
                         var tour = _tourService.GetTourById(existingBooking.TourId);
-                        if (tour.Capacity < seatCount)
+                        int bookedSeats = _bookingService.GetBookedSeatsCount(existingBooking.TourId, existingBooking.Id);
+
+                        int maxSeatCount = tour.Capacity - bookedSeats;
+
+                        if (seatCount > maxSeatCount)
                         {
-                            Console.WriteLine($"Not enough seats available. The tour has only {tour.Capacity} seats left. Please try again.");
+                            Console.WriteLine($"You can book a maximum of {maxSeatCount} seats.");
                             continue;
                         }
                         newSeatCount = seatCount;
@@ -300,7 +305,6 @@ namespace TourProject.Controllers
                         Console.WriteLine("Invalid input. Please enter a valid integer for Seat Count.");
                     }
                 }
-                //existingBooking.SeatCount = newSeatCount;
                 _bookingService.UpdateBooking(id, new Booking { SeatCount = newSeatCount, TotalPrice = newTotalPrice });
                 Console.WriteLine("Booking updated successfully.");
                 
@@ -310,46 +314,18 @@ namespace TourProject.Controllers
                 Console.WriteLine($"Error updating booking: {ex.Message}");
             }
         }
-
         public void GetBookingsByUserId(User currentUser)
         {
             try
             {
-                int id;
-                while(true)
+                var bookings = _bookingService.GetBookingsByUserId(currentUser, nameof(Booking.Tour));
+
+                if (bookings.Count == 0)
                 {
-                    Console.Write("Enter User ID to view bookings: ");
-                    if (int.TryParse(Console.ReadLine(), out int userId))
-                    {
-                        if (userId <= 0)
-                        {
-                            Console.WriteLine("User ID must be a positive integer. Please try again.");
-                            continue;
-                        }
-                        if (userId != currentUser.Id)
-                        {
-                            Console.WriteLine("You do not have permission to view bookings for this user.");
-                            return;
-                        }
-                        id = userId;
-                        break;
-                    }
-                    else
-                    {
-                        Console.WriteLine("Invalid input. Please enter a valid integer for User ID.");
-                    }
+                    Console.WriteLine("You have no bookings.");
+                    return;
                 }
-                User user = _userService.GetUserById(id);
-                var bookings = _bookingService.GetBookingsByUserId(user, "Tour", "User");
-
-
-
-                //var bookings = _bookingService.GetBookingsByUserId(currentUser, "Tour", "User");
-                //if (bookings.Count == 0)
-                //{
-                //    Console.WriteLine("No bookings found for the current user.");
-                //    return;
-                //}
+               
                 Console.WriteLine("Bookings for the current user:");
                 foreach (var booking in bookings)
                 {
@@ -361,8 +337,6 @@ namespace TourProject.Controllers
                 Console.WriteLine($"Error retrieving bookings for the current user: {ex.Message}");
             }
         }
-
-
 
     }
 }

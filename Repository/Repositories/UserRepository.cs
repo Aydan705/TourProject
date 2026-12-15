@@ -12,13 +12,18 @@ namespace Repository.Repositories
             _context = context;
         }
 
-        public User? GetByEmail(string email, string password)
+        public User? GetByEmail(string email)
         {
-            return _context.Users.FirstOrDefault(u => u.Email == email && u.Password == password);
+            return _context.Users.FirstOrDefault(u => u.Email == email && !u.IsDeleted);
         }
         public bool ExistsByEmail(string email)
         {
             return _context.Users.Any(u => u.Email == email);
+        }
+        public void SoftDelete(User user)
+        {
+            user.IsDeleted = true;
+            _context.Users.Update(user);
         }
     }
 }

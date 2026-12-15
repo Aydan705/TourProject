@@ -2,8 +2,6 @@
 {
     public class Tour : BaseEntity
     {
-        //Id(əsas açar), Name(turun adı), Destination(istiqamət), StartDate(başlama tarixi), Price(adambaşına qiymət), Capacity(ümumi yer sayı).
-        //public int Id { get; set; }
         public string Name { get; set; }
         public string Destination { get; set; }
         public DateTime StartDate { get; set; }

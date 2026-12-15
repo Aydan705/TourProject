@@ -6,7 +6,7 @@ namespace Domain.Entities
         public int TourId { get; set; }
         public string CustomerName { get; set; }
         public int SeatCount { get; set; }
-        public Status Status { get; set; } = Status.Active; // Active or Cancelled
+        public Status Status { get; set; } = Status.Active; 
         public decimal TotalPrice { get; set; }
         public Tour Tour { get; set; } = null!;
         public int UserId { get; set; }

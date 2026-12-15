@@ -8,7 +8,6 @@ namespace Repository.Repositories.IRepositories
         void Update(T entity);
         void Delete(T entity);
         List<T> GetAll(params string[] includes);
-        //List<T> GetAllWith();
         T? GetById(int id, params string[] includes);
     }
 }

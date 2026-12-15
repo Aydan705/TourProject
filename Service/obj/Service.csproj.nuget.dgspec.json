@@ -877,6 +877,10 @@
               "suppressParent": "All",
               "target": "Package",
               "version": "[11.0.1, )"
+            },
+            "Microsoft.Extensions.Identity.Core": {
+              "target": "Package",
+              "version": "[11.0.1, )"
             }
           },
           "imports": [
