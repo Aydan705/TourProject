@@ -1,7 +1,9 @@
 ﻿using Domain.Entities;
+using Domain.Enums;
 using Repository.Data;
 using Repository.Repositories;
 using Repository.Repositories.IRepositories;
+using Service.Helpers.Exceptions;
 using Service.Services;
 using Service.Services.IServices;
 
@@ -12,9 +14,9 @@ namespace TourProject.Controllers
         private readonly IBookingService _bookingService;
         private readonly ITourService _tourService;
         private readonly IUserService _userService;
-        public BookingController()
+        public BookingController(IUnitOfWork unitOfWork)
         {
-            IUnitOfWork unitOfWork = new UnitOfWork(new AppDbContext());
+            //IUnitOfWork unitOfWork = new UnitOfWork(new AppDbContext());
             _bookingService = new BookingService(unitOfWork);
             _tourService = new TourService(unitOfWork);
             _userService = new UserService(unitOfWork);
@@ -28,28 +30,51 @@ namespace TourProject.Controllers
                 Tour? tour;
                 while (true)
                 {
-                    Console.Write("Enter Tour ID: ");
-                    if (int.TryParse(Console.ReadLine(), out int id))
+                    Console.Write("Enter Tour ID (or press Enter to cancel): ");
+                    string? tourIdInput = Console.ReadLine();
+
+                    if (string.IsNullOrWhiteSpace(tourIdInput))
+                    {
+                        Console.WriteLine("Booking creation cancelled.");
+                        return;
+                    }
+                    if (int.TryParse(tourIdInput, out int id))
                     {
                         if(id <= 0)
                         {
                             Console.WriteLine("Tour ID must be a positive integer. Please try again.");
                             continue;
                         }
-                        tour = _tourService.GetTourById(id);
-                        if(tour == null)
+                        try
+                        {
+                            tour = _tourService.GetTourById(id);
+                        }
+                        catch (KeyNotFoundException ex)
+                        {
+                            Console.WriteLine(ex.Message);
+                            continue;
+                        }
+                        if (tour == null)
                         {
                             Console.WriteLine("Tour not found. Please try again.");
                             continue;
                         }
-                        if (tour.StartDate < DateTime.Now)
+                        if (tour.StartDate.Date < DateTime.Today)
                         {
-                            Console.WriteLine("Cannot book a tour that has already started. Please try again.");
+                            Console.WriteLine("Cannot activate a booking for a past tour. Please try again.");
                             continue;
                         }
                         if (tour.IsDeleted)
                         {
                             Console.WriteLine("This tour has been deleted. Select another tour.");
+                            continue;
+                        }
+                        int bookedSeats = _bookingService.GetBookedSeatsCount(tour.Id, 0);
+                        int availableSeats = tour.Capacity - bookedSeats;
+
+                        if (availableSeats <= 0)
+                        {
+                            Console.WriteLine("This tour is full. Please select another tour.");
                             continue;
                         }
                         tourId = id;
@@ -68,9 +93,16 @@ namespace TourProject.Controllers
                 int seatCount;
                 while (true)
                 {
-                    Console.Write("Enter Seat Count: ");
+                    Console.Write("Enter Seat Count (or press Enter to cancel): ");
+                    string? seatInput = Console.ReadLine();
 
-                    if (int.TryParse(Console.ReadLine(), out int count))
+                    if (string.IsNullOrWhiteSpace(seatInput))
+                    {
+                        Console.WriteLine("Booking creation cancelled.");
+                        return;
+                    }
+
+                    if (int.TryParse(seatInput, out int count))
                     {
                         if (count <= 0)
                         {
@@ -113,20 +145,44 @@ namespace TourProject.Controllers
         {
             try
             {
-                Console.Write("Enter Booking ID to cancel: ");
-                if (int.TryParse(Console.ReadLine(), out int bookingId))
+                while (true)
                 {
-                    if (_bookingService.GetBookingById(bookingId)?.UserId != currentUser.Id)
+                    Console.Write("Enter the Booking ID to cancel (or press Enter to go back): ");
+                    string? input = Console.ReadLine();
+
+                    if (string.IsNullOrWhiteSpace(input))
                     {
-                        Console.WriteLine("Booking not found or you do not have permission to cancel this booking.");
+                        Console.WriteLine("No booking was cancelled.");
                         return;
                     }
+
+                    if (!int.TryParse(input, out int bookingId) || bookingId <= 0)
+                    {
+                        Console.WriteLine("Enter a positive Booking ID.");
+                        continue;
+                    }
+
+                    Booking? booking;
+
+                    try
+                    {
+                        booking = _bookingService.GetBookingById(bookingId);
+                    }
+                    catch (KeyNotFoundException ex)
+                    {
+                        Console.WriteLine(ex.Message);
+                        continue;
+                    }
+
+                    if (booking is null || booking.UserId != currentUser.Id)
+                    {
+                        Console.WriteLine("You do not have permission to cancel this booking.");
+                        continue;
+                    }
+
                     _bookingService.CancelBooking(bookingId);
                     Console.WriteLine("Booking cancelled successfully.");
-                }
-                else
-                {
-                    Console.WriteLine("Invalid input. Please enter a valid integer for Booking ID.");
+                    return;
                 }
             }
             catch (Exception ex)
@@ -138,21 +194,45 @@ namespace TourProject.Controllers
         {
             try
             {
-                Console.Write("Enter Booking ID to activate: ");
-                if (int.TryParse(Console.ReadLine(), out int bookingId))
+                while (true)
                 {
-                    var booking = _bookingService.GetBookingById(bookingId);
-                    if (booking is null)
+                    Console.Write("Enter the Booking ID to activate (or press Enter to go back): ");
+                    string? input = Console.ReadLine();
+
+                    if (string.IsNullOrWhiteSpace(input))
                     {
-                        Console.WriteLine("Booking not.");
-                        return;
-                    }
-                    if(booking.UserId != currentUser.Id)
-                    {
-                        Console.WriteLine("You do not have permission to activate this booking.");
+                        Console.WriteLine("No booking was activated.");
                         return;
                     }
 
+                    if (!int.TryParse(input, out int bookingId) || bookingId <= 0)
+                    {
+                        Console.WriteLine("Enter a positive Booking ID.");
+                        continue;
+                    }
+
+                    Booking? booking;
+
+                    try
+                    {
+                        booking = _bookingService.GetBookingById(bookingId);
+                    }
+                    catch (KeyNotFoundException ex)
+                    {
+                        Console.WriteLine(ex.Message);
+                        continue;
+                    }
+
+                    if (booking is null || booking.UserId != currentUser.Id)
+                    {
+                        Console.WriteLine("You do not have permission to activate this booking.");
+                        continue;
+                    }
+                    if (booking.Status == Status.Active)
+                    {
+                        Console.WriteLine("This booking is already active.");
+                        continue;
+                    }
                     var tour = _tourService.GetTourById(booking.TourId);
 
                     if (tour is null || tour.IsDeleted)
@@ -160,6 +240,12 @@ namespace TourProject.Controllers
                         Console.WriteLine("This tour is no longer available.");
                         return;
                     }
+                    if (tour.StartDate.Date < DateTime.Today)
+                    {
+                        Console.WriteLine("Cannot activate a booking for a tour that has already started.");
+                        continue;
+                    }
+
                     int bookedSeats = _bookingService.GetBookedSeatsCount(tour.Id, 0);
                     int availableSeats = tour.Capacity - bookedSeats;
 
@@ -169,14 +255,9 @@ namespace TourProject.Controllers
                         return;
                     }
 
-
                     _bookingService.ActivateBooking(bookingId);
                     Console.WriteLine("Booking activated successfully.");
-
-                }
-                else
-                {
-                    Console.WriteLine("Invalid input. Please enter a valid integer for Booking ID.");
+                    return;
                 }
             }
             catch (Exception ex)
@@ -214,22 +295,48 @@ namespace TourProject.Controllers
         {
             try
             {
-                Console.Write("Enter Booking ID to view: ");
-                if (int.TryParse(Console.ReadLine(), out int bookingId))
+                while (true)
                 {
-                    var booking = _bookingService.GetBookingById(bookingId, "Tour", "User");
-                    if (booking != null && booking.UserId == currentUser.Id)
+                    Console.Write("Enter the Booking ID to view (or press Enter to go back): ");
+                    string? input = Console.ReadLine();
+
+                    if (string.IsNullOrWhiteSpace(input))
                     {
-                        Console.WriteLine($"Booking ID: {booking.Id}, Tour ID: {booking.TourId}, Customer Name: {booking.CustomerName}, Seat Count: {booking.SeatCount}, Status: {booking.Status}, Tour Name: {booking.Tour.Name}");
+                        Console.WriteLine("Booking lookup cancelled.");
+                        return;
                     }
-                    else
+
+                    if (!int.TryParse(input, out int bookingId) || bookingId <= 0)
                     {
-                        Console.WriteLine("Booking not found or you do not have permission to view this booking.");
+                        Console.WriteLine("Enter a positive Booking ID.");
+                        continue;
                     }
-                }
-                else
-                {
-                    Console.WriteLine("Invalid input. Please enter a valid integer for Booking ID.");
+
+                    Booking? booking;
+
+                    try
+                    {
+                        booking = _bookingService.GetBookingById(
+                            bookingId, nameof(Booking.Tour));
+                    }
+                    catch (KeyNotFoundException ex)
+                    {
+                        Console.WriteLine(ex.Message);
+                        continue;
+                    }
+
+                    if (booking is null || booking.UserId != currentUser.Id)
+                    {
+                        Console.WriteLine("You do not have permission to view this booking.");
+                        continue;
+                    }
+
+                    Console.WriteLine(
+                        $"Booking ID: {booking.Id}, Tour ID: {booking.TourId}, " +
+                        $"Customer Name: {booking.CustomerName}, Seat Count: {booking.SeatCount}, " +
+                        $"Status: {booking.Status}, Tour Name: {booking.Tour.Name}");
+
+                    return;
                 }
             }
             catch (Exception ex)
@@ -245,15 +352,37 @@ namespace TourProject.Controllers
                 Booking? existingBooking;
                 while (true)
                 {
-                    Console.Write("Enter Booking ID to update: ");
-                    if (int.TryParse(Console.ReadLine(), out int bookingId))
+                    Console.Write("Enter Booking ID to update (or press Enter to cancel): ");
+                    string? bookingIdInput = Console.ReadLine();
+
+                    if (string.IsNullOrWhiteSpace(bookingIdInput))
                     {
-                        existingBooking = _bookingService.GetBookingById(bookingId);
+                        Console.WriteLine("Booking update cancelled.");
+                        return;
+                    }
+
+                    if (int.TryParse(bookingIdInput, out int bookingId) && bookingId > 0)
+                    {
+                        try
+                        {
+                            existingBooking = _bookingService.GetBookingById(bookingId);
+                        }
+                        catch (KeyNotFoundException ex)
+                        {
+                            Console.WriteLine(ex.Message);
+                            continue;
+                        }
                         if (existingBooking == null || existingBooking.UserId != currentUser.Id)
                         {
                             Console.WriteLine("Booking not found or you do not have permission to update this booking.");
                             continue;
                         }
+                        if (existingBooking.Status == Status.Cancelled)
+                        {
+                            Console.WriteLine("This booking is cancelled. Please choose an active booking.");
+                            continue;
+                        }
+
                         id = bookingId;
                         break;
                     }
@@ -267,9 +396,14 @@ namespace TourProject.Controllers
                 {
                     Console.WriteLine("1. Change seat count");
                     Console.WriteLine("2. Move booking to another tour and cancel the current one");
-                    Console.Write("Choose an option: ");
-
+                    Console.Write("Choose an option (or press Enter to cancel): ");
                     string? choice = Console.ReadLine()?.Trim();
+
+                    if (string.IsNullOrWhiteSpace(choice))
+                    {
+                        Console.WriteLine("Booking update cancelled.");
+                        return;
+                    }
 
                     if (choice == "1")
                     {
@@ -278,24 +412,49 @@ namespace TourProject.Controllers
 
                     if (choice == "2")
                     {
-                        Console.Write("Enter new Tour ID: ");
-
-                        if (!int.TryParse(Console.ReadLine(), out int newTourId) || newTourId <= 0)
+                        while (true)
                         {
-                            Console.WriteLine("Enter a positive Tour ID.");
-                            continue;
+                            Console.Write("Enter the new Tour ID (or press Enter to go back): ");
+                            string? input = Console.ReadLine();
+
+                            if (string.IsNullOrWhiteSpace(input))
+                            {
+                                Console.WriteLine("Booking move cancelled.");
+                                break;
+                            }
+
+                            if (!int.TryParse(input, out int newTourId) || newTourId <= 0)
+                            {
+                                Console.WriteLine("Enter a positive Tour ID.");
+                                continue;
+                            }
+
+                            try
+                            {
+                                _bookingService.MoveBooking(id, newTourId, currentUser.Id);
+                            }
+                            catch (KeyNotFoundException ex)
+                            {
+                                Console.WriteLine(ex.Message);
+                                continue;
+                            }
+                            catch (BookingDestinationException ex)
+                            {
+                                Console.WriteLine(ex.Message);
+                                continue;
+                            }
+
+                            Console.WriteLine("Booking moved successfully.");
+                            return;
                         }
 
-                        _bookingService.MoveBooking(id, newTourId, currentUser.Id);
-                        Console.WriteLine("Booking moved successfully.");
-                        return;
+                        continue;
                     }
 
                     Console.WriteLine("Invalid choice. Please enter 1 or 2.");
                 }
 
                 int newSeatCount;
-                // Mövcud yer sayı oxuma dövrün buradan davam edir.
                 decimal newTotalPrice;
                 while (true)
                 {
@@ -313,6 +472,11 @@ namespace TourProject.Controllers
                         {
                             Console.WriteLine("Seat count must be a positive integer. Please try again.");
                             continue;
+                        }
+                        if (seatCount == existingBooking.SeatCount)
+                        {
+                            Console.WriteLine("No changes made. The seat count is already the same.");
+                            return;
                         }
                         var tour = _tourService.GetTourById(existingBooking.TourId);
                         int bookedSeats = _bookingService.GetBookedSeatsCount(existingBooking.TourId, existingBooking.Id);
@@ -336,6 +500,10 @@ namespace TourProject.Controllers
                 _bookingService.UpdateBooking(id, new Booking { SeatCount = newSeatCount, TotalPrice = newTotalPrice });
                 Console.WriteLine("Booking updated successfully.");
                 
+            }
+            catch (InvalidOperationException ex)
+            {
+                Console.WriteLine(ex.Message);
             }
             catch (Exception ex)
             {
@@ -365,6 +533,5 @@ namespace TourProject.Controllers
                 Console.WriteLine($"Error retrieving bookings for the current user: {ex.Message}");
             }
         }
-
     }
 }

@@ -1,6 +1,8 @@
-﻿using Domain.Entities;
+﻿using Domain.Constants;
+using Domain.Entities;
 using Domain.Enums;
 using Repository.Repositories.IRepositories;
+using Service.Helpers.Exceptions;
 using Service.Services.IServices;
 
 namespace Service.Services
@@ -34,7 +36,7 @@ namespace Service.Services
             if (booking.SeatCount > availableSeats)
                 throw new InvalidOperationException(
                     $"Only {availableSeats} seats are available.");
-
+            ValidateTotalPrice(booking.TotalPrice);
             _unitOfWork.BookingRepository.Add(booking);
             _unitOfWork.SaveChange();
         }
@@ -67,13 +69,33 @@ namespace Service.Services
             {
                 throw new ArgumentException("Booking not found", nameof(id));
             }
+            if(booking.Status == Status.Active)
+            {
+                throw new InvalidOperationException("Booking is already active.");
+            }
             if(HasActiveBooking(booking.UserId, booking.TourId))
             {
                 throw new InvalidOperationException("You already have an active booking for this tour.");
             }
-            if(booking.Status == Status.Active)
+            var tour = _unitOfWork.TourRepository.GetById(booking.TourId);
+
+            if (tour is null || tour.IsDeleted)
             {
-                throw new InvalidOperationException("Booking is already active.");
+                throw new InvalidOperationException("This tour is no longer available.");
+            }
+
+            if (tour.StartDate.Date < DateTime.Today)
+            {
+                throw new InvalidOperationException("Cannot activate a booking for a past tour.");
+            }
+
+            int bookedSeats = GetBookedSeatsCount(tour.Id, 0);
+            int availableSeats = tour.Capacity - bookedSeats;
+
+            if (booking.SeatCount > availableSeats)
+            {
+                throw new InvalidOperationException(
+                    $"Only {availableSeats} seats are available.");
             }
             booking.Status = Status.Active;
             _unitOfWork.SaveChange();
@@ -91,7 +113,7 @@ namespace Service.Services
             var booking = _unitOfWork.BookingRepository.GetById((int)id, includes);
             if (booking is null)
             {
-                throw new ArgumentException("Booking not found", nameof(id));
+                throw new KeyNotFoundException("Booking not found.");
             }
             return booking;
         }
@@ -121,14 +143,19 @@ namespace Service.Services
             if (tour is null)
                 throw new ArgumentException("Tour not found.");
 
+            if (tour.StartDate.Date < DateTime.Today)
+            {
+                throw new InvalidOperationException(
+                    "Cannot change the seat count for a past tour.");
+            }
+
             int bookedSeats = GetBookedSeatsCount(existingBooking.TourId, existingBooking.Id);
 
             int availableSeats = tour.Capacity - bookedSeats;
 
             if (booking.SeatCount > availableSeats)
-                throw new InvalidOperationException(
-                    $"You can book a maximum of {availableSeats} seats.");
-
+                throw new InvalidOperationException($"You can book a maximum of {availableSeats} seats.");
+            ValidateTotalPrice(booking.TotalPrice);
             existingBooking.SeatCount = booking.SeatCount;
             existingBooking.TotalPrice = booking.TotalPrice;
             _unitOfWork.BookingRepository.Update(existingBooking);
@@ -136,52 +163,57 @@ namespace Service.Services
         }
         public void MoveBooking(int bookingId, int newTourId, int userId)
         {
-            var existingBooking = _unitOfWork.BookingRepository.GetById(bookingId);
-
+            var existingBooking = _unitOfWork.BookingRepository.GetById(bookingId, nameof(Booking.Tour));
             if (existingBooking is null || existingBooking.UserId != userId)
             {
-                throw new InvalidOperationException(
-                    "Booking not found or you do not have permission.");
+                throw new InvalidOperationException("Booking not found or you do not have permission.");
             }
 
             if (existingBooking.Status != Status.Active)
             {
                 throw new InvalidOperationException("Only active bookings can be moved.");
             }
-
+            if (existingBooking.Tour.StartDate.Date < DateTime.Today)
+            {
+                throw new InvalidOperationException(
+                    "Cannot move a booking from a past tour.");
+            }
             if (existingBooking.TourId == newTourId)
             {
-                throw new InvalidOperationException("Please choose a different tour.");
+                throw new BookingDestinationException("Please choose a different tour.");
             }
-
             var newTour = _unitOfWork.TourRepository.GetById(newTourId);
 
-            if (newTour is null || newTour.IsDeleted || newTour.StartDate <= DateTime.Now)
+            if (newTour is null)
             {
-                throw new InvalidOperationException("The selected tour is unavailable.");
+                throw new KeyNotFoundException("Tour not found.");
+            }
+
+            if (newTour.IsDeleted || newTour.StartDate.Date < DateTime.Today)
+            {
+                throw new BookingDestinationException("The selected tour is unavailable.");
             }
 
             if (HasActiveBooking(userId, newTourId))
             {
-                throw new InvalidOperationException(
-                    "You already have an active booking for this tour.");
+                throw new BookingDestinationException("You already have an active booking for this tour.");
             }
 
             int availableSeats = newTour.Capacity - GetBookedSeatsCount(newTourId, 0);
 
             if (existingBooking.SeatCount > availableSeats)
             {
-                throw new InvalidOperationException(
-                    $"Only {availableSeats} seats are available on the selected tour.");
+                throw new BookingDestinationException($"Only {availableSeats} seats are available on the selected tour.");
             }
-
+            decimal totalPrice = newTour.Price * existingBooking.SeatCount;
+            ValidateTotalPrice(totalPrice);
             var newBooking = new Booking
             {
                 TourId = newTourId,
                 UserId = userId,
                 CustomerName = existingBooking.CustomerName,
                 SeatCount = existingBooking.SeatCount,
-                TotalPrice = newTour.Price * existingBooking.SeatCount,
+                TotalPrice = totalPrice,
                 Status = Status.Active
             };
 
@@ -214,6 +246,13 @@ namespace Service.Services
 
             return _unitOfWork.BookingRepository.GetBookingsByUserId(currentUser, includes);
         }
-
+        private static void ValidateTotalPrice(decimal totalPrice)
+        {
+            if (totalPrice > PriceLimits.MaxAmount)
+            {
+                throw new InvalidOperationException(
+                    "The total booking price exceeds the allowed maximum.");
+            }
+        }
     }
 }

@@ -4,12 +4,12 @@ using Service.Services;
 using Service.Services.IServices;
 using TourProject.Controllers;
 
-//Console.WriteLine("Hello, World!");
-using IUnitOfWork unitOfWork = new UnitOfWork(new Repository.Data.AppDbContext());
-IUserService userService = new UserService(unitOfWork);
-ITourService tourService = new TourService(unitOfWork);
+Console.WriteLine("Hello, World!");
+//using IUnitOfWork unitOfWork = new UnitOfWork(new Repository.Data.AppDbContext());
+//IUserService userService = new UserService(unitOfWork);
+//ITourService tourService = new TourService(unitOfWork);
 
-var tourController = new TourController();
+//var tourController = new TourController(unitOfWork);
 //tourController.AddTour();
 //tourController.GetAllTours();
 //tourController.DeleteTour();

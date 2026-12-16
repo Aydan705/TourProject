@@ -66,7 +66,7 @@ namespace Service.Services
             var tour = _unitOfWork.TourRepository.GetById((int)id, includes);
             if (tour is null)
             {
-                throw new ArgumentException("Tour not found", nameof(id));
+                throw new KeyNotFoundException("Tour not found.");
             }
             return tour;
         }
@@ -89,6 +89,25 @@ namespace Service.Services
             if (existingTour is null)
             {
                 throw new ArgumentException("Tour not found", nameof(id));
+            }
+            if (tour.Capacity <= 0)
+            {
+                throw new InvalidOperationException("Capacity must be a positive number.");
+            }
+
+            int bookedSeats = _unitOfWork.BookingRepository.GetBookedSeatsCount(existingTour.Id, 0);
+
+            if (tour.Capacity < bookedSeats)
+            {
+                throw new InvalidOperationException(
+                    $"Capacity cannot be less than {bookedSeats} booked seats.");
+            }
+            bool dateChanged = existingTour.StartDate.Date != tour.StartDate.Date;
+            bool destinationChanged = existingTour.Destination != tour.Destination;
+
+            if (bookedSeats > 0 && (dateChanged || destinationChanged))
+            {
+                throw new InvalidOperationException("Cannot change the date or destination of a tour with active bookings.");
             }
             existingTour.Name = tour.Name;
             existingTour.Destination = tour.Destination;

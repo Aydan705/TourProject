@@ -1,4 +1,5 @@
-﻿using Domain.Entities;
+﻿using Domain.Constants;
+using Domain.Entities;
 using Repository.Data;
 using Repository.Repositories;
 using Repository.Repositories.IRepositories;
@@ -13,9 +14,8 @@ namespace TourProject.Controllers
     {
         private readonly ITourService _tourService;
         private readonly IBookingService _bookingService;
-        public TourController()
+        public TourController(IUnitOfWork unitOfWork)
         {
-            IUnitOfWork unitOfWork = new UnitOfWork(new AppDbContext());
             _tourService = new TourService(unitOfWork);
             _bookingService = new BookingService(unitOfWork);
         }
@@ -76,9 +76,10 @@ namespace TourProject.Controllers
                 {
                     Console.Write("Enter start date (yyyy-MM-dd): ");
                     string? startDateInput = Console.ReadLine();
-                    if (DateTime.TryParse(startDateInput, out DateTime parsedStartDate))
+                    if (DateTime.TryParseExact(startDateInput?.Trim(),"yyyy-MM-dd",CultureInfo.InvariantCulture,
+                        DateTimeStyles.None, out DateTime parsedStartDate))
                     {
-                        if (parsedStartDate < DateTime.Now)
+                        if (parsedStartDate.Date < DateTime.Today)
                         {
                             Console.WriteLine("Start date cannot be in the past. Please try again.");
                             continue;
@@ -175,8 +176,13 @@ namespace TourProject.Controllers
                 int id;
                 while (true)
                 {
-                    Console.Write("Enter tour ID: ");
+                    Console.Write("Enter tour ID (or press Enter to go back): ");
                     string? idInput = Console.ReadLine();
+
+                    if (string.IsNullOrWhiteSpace(idInput))
+                    {
+                        return;
+                    }
                     if (int.TryParse(idInput, out id))
                     {
                         if (id <= 0)
@@ -184,17 +190,25 @@ namespace TourProject.Controllers
                             Console.WriteLine("ID must be a positive integer. Please try again.");
                             continue;
                         }
-                        var tour = _tourService.GetTourById(id);
-                        if (tour is null || tour.IsDeleted)
+                        try
                         {
-                            Console.WriteLine("Tour not found or no longer available.");
-                            continue;
-                        }
-
-                        Console.WriteLine(
+                            var tour = _tourService.GetTourById(id);
+                            if (tour is null || tour.IsDeleted)
+                            {
+                                Console.WriteLine("This tour is no longer available.");
+                                continue;
+                            }
+                            Console.WriteLine(
                             $"Id: {tour.Id}, Name: {tour.Name}, Destination: {tour.Destination}, " +
                             $"Start Date: {tour.StartDate.ToShortDateString()}, " +
                             $"Price: {tour.Price:C}, Capacity: {tour.Capacity}");
+                        }
+                        catch (KeyNotFoundException ex)
+                        {
+                            Console.WriteLine(ex.Message);
+                            continue;
+                        }
+                        
 
                         break;
                     }
@@ -219,11 +233,6 @@ namespace TourProject.Controllers
                     Console.WriteLine("No active tours available.");
                     return;
                 }
-                if(tours.All(t => t.CreatedByUserId != currentUser.Id))
-                {
-                    Console.WriteLine("No active tours created by the current user.");
-                    return;
-                }
                 Console.WriteLine("Active Tours:");
                 foreach (var tour in tours)
                 {
@@ -240,26 +249,35 @@ namespace TourProject.Controllers
             try
             {
                 int id;
+                Tour? tour;
+
                 while (true)
                 {
-                    Console.Write("Enter tour ID to soft delete: ");
+                    Console.Write("Enter tour ID to soft delete (or press Enter to go back): ");
                     string? idInput = Console.ReadLine();
-                    if (int.TryParse(idInput, out id))
+
+                    if (string.IsNullOrWhiteSpace(idInput))
                     {
-                        if (id <= 0)
-                        {
-                            Console.WriteLine("ID must be a positive integer. Please try again.");
-                            continue;
-                        }
-                        break;
+                        return;
+                    }
+                    if (!int.TryParse(idInput, out id) || id <= 0)
+                    {
+                        Console.WriteLine("Enter a positive tour ID.");
+                        continue;
                     }
 
-                    else
+                    try
                     {
-                        Console.WriteLine("Invalid ID format. Please enter a valid integer.");
+                        tour = _tourService.GetTourById(id, nameof(Tour.Bookings));
                     }
+                    catch (KeyNotFoundException ex)
+                    {
+                        Console.WriteLine(ex.Message);
+                        continue;
+                    }
+
+                    break;
                 }
-                var tour = _tourService.GetTourById(id, nameof(Tour.Bookings));
                 if (tour == null)
                 {
                     Console.WriteLine($"No tour found with ID {id}.");
@@ -299,26 +317,44 @@ namespace TourProject.Controllers
             try
             {
                 int id;
+                Tour? existingTour;
+
                 while (true)
                 {
-                    Console.Write("Enter tour ID to update: ");
+                    Console.Write("Enter tour ID to update (or press Enter to go back): ");
+
                     string? idInput = Console.ReadLine();
-                    if (int.TryParse(idInput, out id))
+
+                    if (string.IsNullOrWhiteSpace(idInput))
                     {
-                        if (id <= 0)
-                        {
-                            Console.WriteLine("ID must be a positive integer. Please try again.");
-                            continue;
-                        }
-                        break;
+                        return;
                     }
-                    else
+
+                    if (!int.TryParse(idInput, out id))
                     {
                         Console.WriteLine("Invalid ID format. Please enter a valid integer.");
+                        continue;
                     }
+
+                    if (id <= 0)
+                    {
+                        Console.WriteLine("ID must be a positive integer. Please try again.");
+                        continue;
+                    }
+
+                    try
+                    {
+                        existingTour = _tourService.GetTourById(id);
+                    }
+                    catch (KeyNotFoundException ex)
+                    {
+                        Console.WriteLine(ex.Message);
+                        continue;
+                    }
+
+                    break;
                 }
-                var existingTour = _tourService.GetTourById(id);
-                if(existingTour != null && existingTour.CreatedByUserId != currentUser.Id)
+                if (existingTour != null && existingTour.CreatedByUserId != currentUser.Id)
                 {
                     Console.WriteLine("You are not the creator of this tour.");
                     return;
@@ -455,9 +491,10 @@ namespace TourProject.Controllers
                         startDate = existingTour.StartDate;
                         break;
                     }
-                    if (DateTime.TryParse(startDateInput.Trim(), out DateTime parsedStartDate))
+                    if (DateTime.TryParseExact(startDateInput?.Trim(),"yyyy-MM-dd",CultureInfo.InvariantCulture,
+                        DateTimeStyles.None, out DateTime parsedStartDate))
                     {
-                        if (parsedStartDate < DateTime.Now)
+                        if (parsedStartDate.Date < DateTime.Today)
                         {
                             Console.WriteLine("Start date cannot be in the past. Please try again.");
                             continue;
@@ -486,6 +523,10 @@ namespace TourProject.Controllers
                     return;
                 }
                 _tourService.UpdateTour(id, newTour);
+            }
+            catch (InvalidOperationException ex)
+            {
+                Console.WriteLine(ex.Message);
             }
             catch (Exception ex)
             {
@@ -516,13 +557,28 @@ namespace TourProject.Controllers
         }
         private static bool TryParsePrice(string? input, out decimal price)
         {
-            string? normalizedInput = input?.Trim().Replace(',', '.');
+            price = 0m;
 
-            return decimal.TryParse(
-                normalizedInput,
-                NumberStyles.AllowLeadingSign | NumberStyles.AllowDecimalPoint,
-                CultureInfo.InvariantCulture,
-                out price);
+            if (string.IsNullOrWhiteSpace(input))
+            {
+                return false;
+            }
+
+            string normalizedInput = input.Trim().Replace(',', '.');
+
+            int separatorIndex = normalizedInput.IndexOf('.');
+            if (separatorIndex >= 0)
+            {
+                int decimalPlaces = normalizedInput.Length - separatorIndex - 1;
+
+                if (decimalPlaces > 2)
+                {
+                    return false;
+                }
+            }
+
+            return decimal.TryParse(normalizedInput,NumberStyles.AllowLeadingSign | NumberStyles.AllowDecimalPoint,
+                                    CultureInfo.InvariantCulture,out price) && price <= PriceLimits.MaxAmount;
         }
     }
 }
