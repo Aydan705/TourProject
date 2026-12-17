@@ -143,6 +143,7 @@ namespace TourProject.Controllers
                 };
 
                 _userService.AddUser(user);
+                Console.WriteLine("User added successfully.");
 
             }
             catch (Exception ex)

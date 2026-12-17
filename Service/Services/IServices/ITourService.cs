@@ -12,6 +12,10 @@ namespace Service.Services.IServices
         Tour? GetTourById(int? id, params string[] includes);
         bool ExistsTour(Tour tour);
         List<Tour> GetActiveTours(params string[] includes);
-
+        List<Tour> SearchTours(string keyword);
+        List<Tour> FilterTours(string? choice, string? tourName, params string[] includes);
+        int GetAvailableSeats(int tourId);
+        List<Tour> GetMostBookedTours(int topCount, params string[] includes);
+        List<Tour> GetMostBookedToursWithPercent(int topCount, params string[] includes);
     }
 }

@@ -155,9 +155,32 @@ namespace Service.Services
 
             if (booking.SeatCount > availableSeats)
                 throw new InvalidOperationException($"You can book a maximum of {availableSeats} seats.");
-            ValidateTotalPrice(booking.TotalPrice);
+            //ValidateTotalPrice(booking.TotalPrice);
+            //existingBooking.SeatCount = booking.SeatCount;
+            //existingBooking.TotalPrice = booking.TotalPrice;
+            int seatDifference = booking.SeatCount - existingBooking.SeatCount;
+
+            if (seatDifference == 0)
+            {
+                return;
+            }
+            decimal newTotalPrice;
+            if (seatDifference > 0)
+            {
+                newTotalPrice = existingBooking.TotalPrice + seatDifference * tour.Price;
+            }
+            else
+            {
+                decimal previousPricePerSeat =
+                    existingBooking.TotalPrice / existingBooking.SeatCount;
+
+                newTotalPrice = Math.Round(previousPricePerSeat * booking.SeatCount, 2, MidpointRounding.AwayFromZero);
+            }
+
+            ValidateTotalPrice(newTotalPrice);
+
             existingBooking.SeatCount = booking.SeatCount;
-            existingBooking.TotalPrice = booking.TotalPrice;
+            existingBooking.TotalPrice = newTotalPrice;
             _unitOfWork.BookingRepository.Update(existingBooking);
             _unitOfWork.SaveChange();
         }
@@ -245,6 +268,30 @@ namespace Service.Services
             }
 
             return _unitOfWork.BookingRepository.GetBookingsByUserId(currentUser, includes);
+        }
+        public List<Booking> GetBookingsByTourId(int tourId)
+        {
+            if (tourId <= 0)
+            {
+                throw new ArgumentException("Invalid tour ID.", nameof(tourId));
+            }
+            return _unitOfWork.BookingRepository.GetBookingsByTourId(tourId);
+        }
+        public List<Booking> FilterBookings(Status status, string choise, params string[] includes)
+        {
+            if (string.IsNullOrWhiteSpace(choise))
+            {
+                throw new ArgumentException("Choice cannot be null or empty.", nameof(choise));
+            }
+            return _unitOfWork.BookingRepository.FilterBookings(status, choise, includes);
+        }
+        public List<Booking> SearchBookings(string customerName, params string[] includes)
+        {
+            if (string.IsNullOrWhiteSpace(customerName))
+            {
+                throw new ArgumentException("Customer name cannot be null or empty.", nameof(customerName));
+            }
+            return _unitOfWork.BookingRepository.SearchBookings(customerName, includes);
         }
         private static void ValidateTotalPrice(decimal totalPrice)
         {

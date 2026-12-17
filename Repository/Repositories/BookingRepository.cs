@@ -14,9 +14,9 @@ namespace Repository.Repositories
             _context = context;
         }
 
-        public Booking? GetByTourId(int tourId)
+        public List<Booking> GetBookingsByTourId(int tourId)
         {
-            return _context.Bookings.FirstOrDefault(b => b.TourId == tourId);
+            return _context.Bookings.Where(b => b.TourId == tourId).ToList();
         }
          
         public int GetBookedSeatsCount(int tourId, int bookingId)
@@ -35,6 +35,33 @@ namespace Repository.Repositories
                 query = query.Include(include);
             }
 
+            return query.ToList();
+        }
+        public List<Booking> FilterBookings(Status status, string choise, params string[] includes)//choise is asc or desc
+        {
+            IQueryable<Booking> query = _context.Bookings
+                .Where(b => b.Status == status);
+            foreach (var include in includes)
+            {
+                query = query.Include(include);
+            }
+            if (choise.ToLower() == "asc")
+            {
+                query = query.OrderBy(b => b.CreatedAt);
+            }
+            else if (choise.ToLower() == "desc")
+            {
+                query = query.OrderByDescending(b => b.CreatedAt);
+            }
+            return query.ToList();
+        }
+        public List<Booking> SearchBookings(string customerName, params string[] includes)
+        {
+            IQueryable<Booking> query = _context.Bookings.Where(b => b.CustomerName.Contains(customerName));
+            foreach (var include in includes)
+            {
+                query = query.Include(include);
+            }
             return query.ToList();
         }
         public bool HasActiveBooking(int userId, int tourId)

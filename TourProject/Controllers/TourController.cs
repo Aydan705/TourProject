@@ -34,11 +34,11 @@ namespace TourProject.Controllers
                         continue;
                     }
                     name = string.Join(" ", name.Trim().Split(new[] { ' ', '\t' }, StringSplitOptions.RemoveEmptyEntries));
-                    if (name.Any(char.IsDigit))
-                    {
-                        Console.WriteLine("Tour name cannot contain numbers. Please try again.");
-                        continue;
-                    }
+                    //if (name.Any(char.IsDigit))
+                    //{
+                    //    Console.WriteLine("Tour name cannot contain numbers. Please try again.");
+                    //    continue;
+                    //}
                     if (name.Any(char.IsPunctuation))
                     {
                         Console.WriteLine("Tour name cannot contain punctuation. Please try again.");
@@ -142,6 +142,7 @@ namespace TourProject.Controllers
                     Capacity = capacity
                 };
                 _tourService.AddTour(tour);
+                Console.WriteLine("Tour added successfully.");
             }
             catch (Exception ex)
             {
@@ -381,11 +382,11 @@ namespace TourProject.Controllers
                         break;
                     }
                     name = string.Join(" ", name.Trim().Split(new[] { ' ', '\t' }, StringSplitOptions.RemoveEmptyEntries));
-                    if (name.Any(char.IsDigit))
-                    {
-                        Console.WriteLine("Tour name cannot contain numbers. Please try again.");
-                        continue;
-                    }
+                    //if (name.Any(char.IsDigit))
+                    //{
+                    //    Console.WriteLine("Tour name cannot contain numbers. Please try again.");
+                    //    continue;
+                    //}
                     if (name.Any(char.IsPunctuation))
                     {
                         Console.WriteLine("Tour name cannot contain punctuation. Please try again.");
@@ -555,6 +556,209 @@ namespace TourProject.Controllers
                 Console.WriteLine($"An error occurred while retrieving tours: {ex.Message}");
             }
         }
+        public void SearchTours(User currentUser)
+        {
+            try
+            {
+                Console.Write("Enter keyword to search tours: ");
+                string? keyword = Console.ReadLine();
+                keyword = string.Join(" ", keyword?.Trim().Split(new[] { ' ', '\t' }, StringSplitOptions.RemoveEmptyEntries));
+                if (string.IsNullOrWhiteSpace(keyword))
+                {
+                    Console.WriteLine("No keyword entered. Displaying all tours:");
+                    foreach (var tour in _tourService.GetAllTours())
+                    {
+                        Console.WriteLine($"Id: {tour.Id}, Name: {tour.Name}, Destination: {tour.Destination}, Start Date: {tour.StartDate.ToShortDateString()}, Price: {tour.Price:C}, Capacity: {tour.Capacity}");
+                    }
+                    return;
+                }
+                var tours = _tourService.SearchTours(keyword);
+                if (tours == null || !tours.Any())
+                {
+                    Console.WriteLine("No tours found matching the keyword.");
+                    return;
+                }
+                Console.WriteLine($"Tours matching '{keyword}':");
+                foreach (var tour in tours)
+                {
+                    Console.WriteLine($"Id: {tour.Id}, Name: {tour.Name}, Destination: {tour.Destination}, Start Date: {tour.StartDate.ToShortDateString()}, Price: {tour.Price:C}, Capacity: {tour.Capacity}");
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"An error occurred while searching for tours: {ex.Message}");
+            }
+        }
+        public void FilterTours(User currentUser)
+        {
+            try
+            {
+                string ? choice;
+                while (true)
+                {
+                    Console.Write("Enter sorting choice (asc/desc) for price (or press Enter to asc): ");
+                    choice = Console.ReadLine()?.Trim();
+                    if (string.IsNullOrWhiteSpace(choice))
+                    {
+                        Console.WriteLine("Defaulting to ascending order.");
+                        choice = "asc";
+                        break;
+                    }
+                    if (!string.Equals(choice, "asc", StringComparison.OrdinalIgnoreCase) && !string.Equals(choice, "desc", StringComparison.OrdinalIgnoreCase))
+                    {
+                        Console.WriteLine("Invalid sorting choice. Please enter 'asc' or 'desc'.");
+                        continue;
+                    }
+                    break;
+                }
+                string? tourName;
+                while (true)
+                {
+                    Console.Write("Enter tour name to filter by (or press Enter to skip): ");
+                    tourName = Console.ReadLine()?.Trim();
+                    tourName = string.Join(" ", tourName?.Split(new[] { ' ', '\t' }, StringSplitOptions.RemoveEmptyEntries));
+                    if(string.IsNullOrWhiteSpace(tourName))
+                    {
+                        Console.WriteLine("No tour name entered. Displaying all tours:");
+                        foreach (var tour in _tourService.GetAllTours())
+                        {
+                            Console.WriteLine($"Id: {tour.Id}, Name: {tour.Name}, Destination: {tour.Destination}, Start Date: {tour.StartDate.ToShortDateString()}, Price: {tour.Price:C}, Capacity: {tour.Capacity}");
+                        }
+                        return;
+                    }
+                    if (tourName.Any(char.IsPunctuation))
+                    {
+                        Console.WriteLine("Tour name cannot contain punctuation. Please try again.");
+                        continue;
+                    }
+                    var tours = _tourService.FilterTours(choice, tourName);
+                    if (tours == null || !tours.Any())
+                    {
+                        Console.WriteLine("No tours found matching the criteria.");
+                        return;
+                    }
+                    Console.WriteLine("Filtered Tours:");
+                    foreach (var tour in tours)
+                    {
+                        Console.WriteLine($"Id: {tour.Id}, Name: {tour.Name}, Destination: {tour.Destination}, Start Date: {tour.StartDate.ToShortDateString()}, Price: {tour.Price:C}, Capacity: {tour.Capacity}");
+                    }
+                    break;
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"An error occurred while filtering tours: {ex.Message}");
+            }
+        }
+        public void GetAvailableSeats(User currentUser)
+        {
+            try
+            {
+                int tourId;
+                while (true)
+                {
+                    Console.Write("Enter tour ID to check available seats (or press Enter to go back): ");
+                    string? idInput = Console.ReadLine();
+                    idInput = string.Join(" ", idInput?.Trim().Split(new[] { ' ', '\t' }, StringSplitOptions.RemoveEmptyEntries));
+                    if (string.IsNullOrWhiteSpace(idInput))
+                    {
+                        return;
+                    }
+                    if (!int.TryParse(idInput, out tourId) || tourId <= 0)
+                    {
+                        Console.WriteLine("Enter a positive tour ID.");
+                        continue;
+                    }
+                    break;
+                }
+                int availableSeats = _tourService.GetAvailableSeats(tourId);
+                Console.WriteLine($"Available seats for tour ID {tourId}: {availableSeats}");
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"An error occurred while retrieving available seats: {ex.Message}");
+            }
+        }
+        public void GetMostBookedTours(User currentUser)
+        {
+            try
+            {
+                int topCount;
+                while (true)
+                {
+                    Console.Write("Enter the number of top booked tours to retrieve (or press Enter to go back): ");
+                    string? countInput = Console.ReadLine();
+                    countInput = string.Join(" ", countInput?.Trim().Split(new[] { ' ', '\t' }, StringSplitOptions.RemoveEmptyEntries));
+                    if (string.IsNullOrWhiteSpace(countInput))
+                    {
+                        return;
+                    }
+                    if (!int.TryParse(countInput, out topCount) || topCount <= 0)
+                    {
+                        Console.WriteLine("Enter a positive integer for the number of tours.");
+                        continue;
+                    }
+                    break;
+                }
+                var tours = _tourService.GetMostBookedTours(topCount);
+                if (tours == null || !tours.Any())
+                {
+                    Console.WriteLine("No booked tours found.");
+                    return;
+                }
+                Console.WriteLine($"Top {topCount} Most Booked Tours:");
+                foreach (var tour in tours)
+                {
+                    int bookedSeats = _bookingService.GetBookedSeatsCount(tour.Id, 0);
+                    decimal bookingPercentage = tour.Capacity > 0 ? ((decimal)bookedSeats / tour.Capacity) * 100 : 0;
+                    Console.WriteLine($"Id: {tour.Id}, Name: {tour.Name}, Destination: {tour.Destination}, Start Date: {tour.StartDate.ToShortDateString()}, Price: {tour.Price:C}, Capacity: {tour.Capacity}, Booked Seats: {bookedSeats}, Booking Percentage: {bookingPercentage:F2}%");
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"An error occurred while retrieving most booked tours: {ex.Message}");
+            }
+        }
+        public void GetMostBookedToursWithPercent(User currentUser)
+        {
+            try
+            {
+                int topCount;
+                while (true)
+                {
+                    Console.Write("Enter the number of top booked tours to retrieve with percentage (or press Enter to go back): ");
+                    string? countInput = Console.ReadLine();
+                    countInput = string.Join(" ", countInput?.Trim().Split(new[] { ' ', '\t' }, StringSplitOptions.RemoveEmptyEntries));
+                    if (string.IsNullOrWhiteSpace(countInput))
+                    {
+                        return;
+                    }
+                    if (!int.TryParse(countInput, out topCount) || topCount <= 0)
+                    {
+                        Console.WriteLine("Enter a positive integer for the number of tours.");
+                        continue;
+                    }
+                    break;
+                }
+                var tours = _tourService.GetMostBookedToursWithPercent(topCount);
+                if (tours == null || !tours.Any())
+                {
+                    Console.WriteLine("No booked tours found.");
+                    return;
+                }
+                Console.WriteLine($"Top {topCount} Most Booked Tours with Booking Percentage:");
+                foreach (var tour in tours)
+                {
+                    int bookedSeats = _bookingService.GetBookedSeatsCount(tour.Id, 0);
+                        decimal bookingPercentage = tour.Capacity > 0 ? ((decimal)bookedSeats / tour.Capacity) * 100 : 0;
+                    Console.WriteLine($"Id: {tour.Id}, Name: {tour.Name}, Destination: {tour.Destination}, Start Date: {tour.StartDate.ToShortDateString()}, Price: {tour.Price:C}, Capacity: {tour.Capacity}, Booked Seats: {bookedSeats}, Booking Percentage: {bookingPercentage:F2}%");
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"An error occurred while retrieving most booked tours with percentage: {ex.Message}");
+            }
+        }
         private static bool TryParsePrice(string? input, out decimal price)
         {
             price = 0m;
@@ -580,5 +784,6 @@ namespace TourProject.Controllers
             return decimal.TryParse(normalizedInput,NumberStyles.AllowLeadingSign | NumberStyles.AllowDecimalPoint,
                                     CultureInfo.InvariantCulture,out price) && price <= PriceLimits.MaxAmount;
         }
+
     }
 }

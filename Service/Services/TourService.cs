@@ -125,5 +125,41 @@ namespace Service.Services
             }
             return _unitOfWork.TourRepository.ExistsTour(tour);
         }
+        public List<Tour> SearchTours(string keyword)
+        {
+            if (string.IsNullOrEmpty(keyword))
+            {
+                throw new ArgumentNullException(nameof(keyword));
+            }
+            return _unitOfWork.TourRepository.SearchTours(keyword);
+        }
+        public List<Tour> FilterTours(string? choice, string? tourName, params string[] includes)
+        {
+            return _unitOfWork.TourRepository.FilterTours(choice, tourName, includes);
+        }
+        public int GetAvailableSeats(int tourId)
+        {
+            if (tourId <= 0)
+            {
+                throw new ArgumentException("Invalid tour ID.", nameof(tourId));
+            }
+            return _unitOfWork.TourRepository.GetAvailableSeats(tourId);
+        }
+        public List<Tour> GetMostBookedTours(int topCount, params string[] includes)
+        {
+            if (topCount <= 0)
+            {
+                throw new ArgumentException("Top count must be a positive number.", nameof(topCount));
+            }
+            return _unitOfWork.TourRepository.GetMostBookedTours(topCount, includes);
+        }
+        public List<Tour> GetMostBookedToursWithPercent(int topCount, params string[] includes)
+        {
+            if (topCount <= 0)
+            {
+                throw new ArgumentException("Top count must be a positive number.", nameof(topCount));
+            }
+            return _unitOfWork.TourRepository.GetMostBookedToursWithPercent(topCount, includes);
+        }
     }
 }
