@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("TourProject")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+6c7fd65b4df377a8989f4c146e40e462bcc0d849")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+a19d5bc96513afa85da73d5805df1cb14a451de5")]
 [assembly: System.Reflection.AssemblyProductAttribute("TourProject")]
 [assembly: System.Reflection.AssemblyTitleAttribute("TourProject")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

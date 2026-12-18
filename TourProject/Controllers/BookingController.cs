@@ -288,14 +288,9 @@ namespace TourProject.Controllers
                     Console.WriteLine("No bookings found.");
                     return;
                 }
+                Console.WriteLine("All bookings:");
                 foreach (var booking in bookings)
                 {
-                    Console.WriteLine("All your bookings:");
-                    //if(booking.UserId == currentUser.Id)
-                
-                    //{
-                    //    Console.WriteLine($"Booking ID: {booking.Id}, Tour ID: {booking.TourId}, Customer Name: {booking.CustomerName}, Seat Count: {booking.SeatCount}, Status: {booking.Status}, Tour Name: {booking.Tour.Name}");
-                    //}
                     Console.WriteLine($"Booking ID: {booking.Id}, Tour ID: {booking.TourId}, Customer Name: {booking.CustomerName}, Seat Count: {booking.SeatCount}, Status: {booking.Status}, Tour Name: {booking.Tour.Name}");
                 
                 }

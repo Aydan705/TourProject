@@ -331,6 +331,10 @@ namespace TourProject.Controllers
                 {
                     Console.Write("Enter email: ");
                     email = Console.ReadLine();
+                    if (email is null)
+                    {
+                        return null;
+                    }
                     if (string.IsNullOrWhiteSpace(email))
                     {
                         Console.WriteLine("Email cannot be empty. Please try again.");
@@ -354,6 +358,10 @@ namespace TourProject.Controllers
                 {
                     Console.Write("Enter password: ");
                     password = Console.ReadLine();
+                    if(password is null)
+                    {
+                        return null;
+                    }       
                     if (string.IsNullOrWhiteSpace(password))
                     {
                         Console.WriteLine("Password cannot be empty. Please try again.");
