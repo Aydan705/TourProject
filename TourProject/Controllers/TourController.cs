@@ -28,17 +28,16 @@ namespace TourProject.Controllers
                 {
                     Console.Write("Enter tour name: ");
                     name = Console.ReadLine();
+                    if(name is null)
+                    {
+                        return;
+                    }
                     if (string.IsNullOrWhiteSpace(name))
                     {
                         Console.WriteLine("Tour name cannot be empty. Please try again.");
                         continue;
                     }
                     name = string.Join(" ", name.Trim().Split(new[] { ' ', '\t' }, StringSplitOptions.RemoveEmptyEntries));
-                    //if (name.Any(char.IsDigit))
-                    //{
-                    //    Console.WriteLine("Tour name cannot contain numbers. Please try again.");
-                    //    continue;
-                    //}
                     if (name.Any(char.IsPunctuation))
                     {
                         Console.WriteLine("Tour name cannot contain punctuation. Please try again.");
@@ -52,6 +51,10 @@ namespace TourProject.Controllers
                 {
                     Console.Write("Enter destination: ");
                     destination = Console.ReadLine();
+                    if(destination is null)
+                    {
+                        return;
+                    }
                     if (string.IsNullOrWhiteSpace(destination))
                     {
                         Console.WriteLine("Destination cannot be empty. Please try again.");
@@ -76,6 +79,10 @@ namespace TourProject.Controllers
                 {
                     Console.Write("Enter start date (yyyy-MM-dd): ");
                     string? startDateInput = Console.ReadLine();
+                    if(startDateInput is null)
+                    {
+                        return;
+                    }
                     if (DateTime.TryParseExact(startDateInput?.Trim(),"yyyy-MM-dd",CultureInfo.InvariantCulture,
                         DateTimeStyles.None, out DateTime parsedStartDate))
                     {
@@ -97,6 +104,10 @@ namespace TourProject.Controllers
                 {
                     Console.Write("Enter price: ");
                     string? priceInput = Console.ReadLine();
+                    if (priceInput is null)
+                    {
+                        return;
+                    }
                     if (TryParsePrice(priceInput, out decimal parsedPrice))
                     {
                         if (parsedPrice < 0)
@@ -117,6 +128,10 @@ namespace TourProject.Controllers
                 {
                     Console.Write("Enter capacity: ");
                     string? capacityInput = Console.ReadLine();
+                    if(capacityInput is null)
+                    {
+                        return;
+                    }
                     if (int.TryParse(capacityInput, out int parsedCapacity))
                     {
                         if (parsedCapacity <= 0)
@@ -562,7 +577,11 @@ namespace TourProject.Controllers
             {
                 Console.Write("Enter keyword to search tours: ");
                 string? keyword = Console.ReadLine();
-                keyword = string.Join(" ", keyword?.Trim().Split(new[] { ' ', '\t' }, StringSplitOptions.RemoveEmptyEntries));
+                if (keyword is null)
+                {
+                    return;
+                }
+                keyword = string.Join(" ", keyword.Trim().Split(new[] { ' ', '\t' }, StringSplitOptions.RemoveEmptyEntries));
                 if (string.IsNullOrWhiteSpace(keyword))
                 {
                     Console.WriteLine("No keyword entered. Displaying all tours:");
@@ -598,6 +617,10 @@ namespace TourProject.Controllers
                 {
                     Console.Write("Enter sorting choice (asc/desc) for price (or press Enter to asc): ");
                     choice = Console.ReadLine()?.Trim();
+                    if(choice is null)
+                    {
+                        return;
+                    }
                     if (string.IsNullOrWhiteSpace(choice))
                     {
                         Console.WriteLine("Defaulting to ascending order.");
@@ -615,17 +638,24 @@ namespace TourProject.Controllers
                 while (true)
                 {
                     Console.Write("Enter tour name to filter by (or press Enter to skip): ");
-                    tourName = Console.ReadLine()?.Trim();
-                    tourName = string.Join(" ", tourName?.Split(new[] { ' ', '\t' }, StringSplitOptions.RemoveEmptyEntries));
-                    if(string.IsNullOrWhiteSpace(tourName))
+                    tourName = Console.ReadLine();
+
+                    if (tourName is null)
                     {
-                        Console.WriteLine("No tour name entered. Displaying all tours:");
-                        foreach (var tour in _tourService.GetAllTours())
-                        {
-                            Console.WriteLine($"Id: {tour.Id}, Name: {tour.Name}, Destination: {tour.Destination}, Start Date: {tour.StartDate.ToShortDateString()}, Price: {tour.Price:C}, Capacity: {tour.Capacity}");
-                        }
                         return;
                     }
+
+                    tourName = string.Join(" ", tourName.Split(
+                        new[] { ' ', '\t' }, StringSplitOptions.RemoveEmptyEntries));
+                    //if(string.IsNullOrWhiteSpace(tourName))
+                    //{
+                    //    Console.WriteLine("No tour name entered. Displaying all tours:");
+                    //    foreach (var tour in _tourService.GetAllTours())
+                    //    {
+                    //        Console.WriteLine($"Id: {tour.Id}, Name: {tour.Name}, Destination: {tour.Destination}, Start Date: {tour.StartDate.ToShortDateString()}, Price: {tour.Price:C}, Capacity: {tour.Capacity}");
+                    //    }
+                    //    return;
+                    //}
                     if (tourName.Any(char.IsPunctuation))
                     {
                         Console.WriteLine("Tour name cannot contain punctuation. Please try again.");
@@ -659,7 +689,7 @@ namespace TourProject.Controllers
                 {
                     Console.Write("Enter tour ID to check available seats (or press Enter to go back): ");
                     string? idInput = Console.ReadLine();
-                    idInput = string.Join(" ", idInput?.Trim().Split(new[] { ' ', '\t' }, StringSplitOptions.RemoveEmptyEntries));
+                    //idInput = string.Join(" ", idInput?.Trim().Split(new[] { ' ', '\t' }, StringSplitOptions.RemoveEmptyEntries));
                     if (string.IsNullOrWhiteSpace(idInput))
                     {
                         return;
@@ -688,7 +718,7 @@ namespace TourProject.Controllers
                 {
                     Console.Write("Enter the number of top booked tours to retrieve (or press Enter to go back): ");
                     string? countInput = Console.ReadLine();
-                    countInput = string.Join(" ", countInput?.Trim().Split(new[] { ' ', '\t' }, StringSplitOptions.RemoveEmptyEntries));
+                    //countInput = string.Join(" ", countInput?.Trim().Split(new[] { ' ', '\t' }, StringSplitOptions.RemoveEmptyEntries));
                     if (string.IsNullOrWhiteSpace(countInput))
                     {
                         return;
@@ -728,7 +758,7 @@ namespace TourProject.Controllers
                 {
                     Console.Write("Enter the number of top booked tours to retrieve with percentage (or press Enter to go back): ");
                     string? countInput = Console.ReadLine();
-                    countInput = string.Join(" ", countInput?.Trim().Split(new[] { ' ', '\t' }, StringSplitOptions.RemoveEmptyEntries));
+                    //countInput = string.Join(" ", countInput?.Trim().Split(new[] { ' ', '\t' }, StringSplitOptions.RemoveEmptyEntries));
                     if (string.IsNullOrWhiteSpace(countInput))
                     {
                         return;

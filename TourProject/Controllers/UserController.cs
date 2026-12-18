@@ -26,6 +26,10 @@ namespace TourProject.Controllers
                     Console.Write("Enter full name: ");
                     fullName = Console.ReadLine();
                     fullName = fullName?.Trim();
+                    if (fullName is null)
+                    {
+                        return;
+                    }
                     if (string.IsNullOrWhiteSpace(fullName))
                     {
                         Console.WriteLine("Full name cannot be empty. Please try again.");
@@ -51,6 +55,10 @@ namespace TourProject.Controllers
                 {
                     Console.Write("Enter email: ");
                     email = Console.ReadLine();
+                    if (email is null)
+                    {
+                        return;
+                    }
                     email = email?.Trim();
                     if (string.IsNullOrWhiteSpace(email))
                     {
@@ -79,6 +87,10 @@ namespace TourProject.Controllers
                 {
                     Console.Write("Enter password: ");
                     password = Console.ReadLine();
+                    if (password is null)
+                    {
+                        return;
+                    }
                     password = password?.Trim();
                     if (string.IsNullOrWhiteSpace(password))
                     {
@@ -122,6 +134,10 @@ namespace TourProject.Controllers
                 {
                     Console.Write("Confirm password: ");
                     confirmPassword = Console.ReadLine();
+                    if (confirmPassword is null)
+                    {
+                        return;
+                    }
                     confirmPassword = confirmPassword?.Trim();
                     if (string.IsNullOrWhiteSpace(confirmPassword))
                     {

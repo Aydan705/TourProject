@@ -32,7 +32,10 @@ namespace TourProject.Controllers
                 {
                     Console.Write("Enter Tour ID (or press Enter to cancel): ");
                     string? tourIdInput = Console.ReadLine();
-
+                    if (tourIdInput is null)
+                    {
+                        return;
+                    }
                     if (string.IsNullOrWhiteSpace(tourIdInput))
                     {
                         Console.WriteLine("Booking creation cancelled.");
@@ -95,7 +98,10 @@ namespace TourProject.Controllers
                 {
                     Console.Write("Enter Seat Count (or press Enter to cancel): ");
                     string? seatInput = Console.ReadLine();
-
+                    if (seatInput is null)
+                    {
+                        return;
+                    }
                     if (string.IsNullOrWhiteSpace(seatInput))
                     {
                         Console.WriteLine("Booking creation cancelled.");
@@ -556,6 +562,10 @@ namespace TourProject.Controllers
                     Console.WriteLine("2. Cancelled");
                     Console.Write("Enter your choice (1 or 2): ");
                     statusInput = Console.ReadLine();
+                    if (statusInput is null)
+                    {
+                        return;
+                    }
                     if (statusInput == "1" || statusInput == "2")
                     {
                         break;
@@ -568,6 +578,10 @@ namespace TourProject.Controllers
                 {
                     Console.Write("Enter sorting order (asc or desc): ");
                     sortOrder = Console.ReadLine()?.Trim().ToLower();
+                    if (sortOrder is null)
+                    {
+                        return;
+                    }
                     if (string.IsNullOrWhiteSpace(sortOrder))
                     {
                         sortOrder = "asc";
@@ -604,6 +618,10 @@ namespace TourProject.Controllers
                 while (true)
                 {
                     searchTerm = Console.ReadLine();
+                    if (searchTerm is null)
+                    {
+                        return;
+                    }
                     searchTerm = string.Join(" ", searchTerm.Split(new[] { ' ', '\t' }, StringSplitOptions.RemoveEmptyEntries));
                     if (string.IsNullOrWhiteSpace(searchTerm))
                     {
