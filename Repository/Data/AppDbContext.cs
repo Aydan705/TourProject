@@ -12,7 +12,7 @@ namespace Repository.Data
         override protected void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {
             optionsBuilder.UseSqlServer("Server=Aydan;" +
-                "Database=TourProject;" +
+                "Database=TourProjectDemo;" +
                 "Trusted_Connection=True;" +
                 "TrustServerCertificate = True;");
 

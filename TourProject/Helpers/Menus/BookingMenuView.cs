@@ -10,6 +10,7 @@ namespace TourProject.Helpers.Menus
             Console.WriteLine("Booking Operations");
             Console.WriteLine($"{(int)BookingMenu.Create}. Create Booking");
             Console.WriteLine($"{(int)BookingMenu.Bookings}. Bookings");
+            Console.WriteLine($"{(int)BookingMenu.MyBookings}. My Bookings");
             Console.WriteLine($"{(int)BookingMenu.ViewById}. View Booking by ID");
             Console.WriteLine($"{(int)BookingMenu.Update}. Update Booking");
             Console.WriteLine($"{(int)BookingMenu.Cancel}. Cancel Booking");

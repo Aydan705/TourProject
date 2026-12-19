@@ -136,16 +136,13 @@ namespace TourProject.Helpers.Menus
                     break;
                 case (int)TourMenu.Tours:
                     tourController.GetToursByCreatorId(currentUser);
-                    break;
+                        break;
                 case (int)TourMenu.Update:
-                    //tourController.GetAllTours(currentUser);
-                    tourController.GetToursByCreatorId(currentUser);
-                        tourController.UpdateTour(currentUser);
+                    tourController.UpdateTour(currentUser);
                     break;
                 case (int)TourMenu.Delete:
-                    //tourController.GetAllTours(currentUser);
                     tourController.GetToursByCreatorId(currentUser);
-                        tourController.SoftDeleteTour(currentUser);
+                    tourController.SoftDeleteTour(currentUser);
                     break;
                 case (int)TourMenu.Search:
                     tourController.SearchTours(currentUser);
@@ -203,18 +200,18 @@ namespace TourProject.Helpers.Menus
                     break;
 
                 case (int)BookingMenu.Bookings:
-                    tourController.GetAllTours(currentUser);
                     bookingController.ListAllBookings(currentUser);
+                    break;
+                case (int)BookingMenu.MyBookings:
+                    bookingController.GetBookingsByUserId(currentUser);
                     break;
                 case (int)BookingMenu.ViewById:
                     bookingController.GetBookingById(currentUser);
                     break;
                 case (int)BookingMenu.Update:
-                    bookingController.GetBookingsByUserId(currentUser);
                     bookingController.UpdateBooking(currentUser);
                     break;
                 case (int)BookingMenu.Cancel:
-                    bookingController.GetBookingsByUserId(currentUser);
                     bookingController.CancelBooking(currentUser);
                     break;
                 case (int)BookingMenu.Activate:

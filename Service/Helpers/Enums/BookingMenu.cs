@@ -5,12 +5,13 @@
         Back = 0,
         Create = 1,
         Bookings = 2,
-        ViewById = 3,
-        Update = 4,
-        Cancel = 5,
-        Activate = 6,
-        ViewByTourId =7,
-        Search = 8,
-        Filter =9,
+        MyBookings = 3,
+        ViewById = 4,
+        Update = 5,
+        Cancel = 6,
+        Activate = 7,
+        ViewByTourId =8,
+        Search = 9,
+        Filter = 10
     }
 }

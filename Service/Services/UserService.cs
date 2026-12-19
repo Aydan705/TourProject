@@ -123,5 +123,19 @@ namespace Service.Services
             if (string.IsNullOrWhiteSpace(email)) throw new ArgumentNullException(nameof(email));
             return _unitOfWork.UserRepository.ExistsByEmail(email);
         }
+        public bool IsCurrentPassword(User user, string password)
+        {
+            if (user is null) throw new ArgumentNullException(nameof(user));
+            if (string.IsNullOrWhiteSpace(password)) throw new ArgumentNullException(nameof(password));
+            //return _passwordHasher.VerifyHashedPassword(user, user.Password, password) == PasswordVerificationResult.Success;
+            var result = _passwordHasher.VerifyHashedPassword(user, user.Password, password);
+
+            if (result == PasswordVerificationResult.Failed)
+            {
+                return false;
+            }
+
+            return true;
+        }
     }
 }

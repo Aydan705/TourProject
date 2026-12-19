@@ -47,11 +47,11 @@ namespace Repository.Repositories
             }
             if (choise.ToLower() == "asc")
             {
-                query = query.OrderBy(b => b.CreatedAt);
+                query = query.OrderBy(b => b.SeatCount);
             }
             else if (choise.ToLower() == "desc")
             {
-                query = query.OrderByDescending(b => b.CreatedAt);
+                query = query.OrderByDescending(b => b.SeatCount);
             }
             return query.ToList();
         }

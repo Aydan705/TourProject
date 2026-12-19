@@ -11,7 +11,7 @@ namespace TourProject.Helpers.Menus
             Console.WriteLine($"{(int)TourMenu.Create}. Create Tour");
             Console.WriteLine($"{(int)TourMenu.List}. List Tours");
             Console.WriteLine($"{(int)TourMenu.ViewById}. View Tour by ID");
-            Console.WriteLine($"{(int)TourMenu.Tours}. Tours");
+            Console.WriteLine($"{(int)TourMenu.Tours}. My Tours");
             Console.WriteLine($"{(int)TourMenu.Update}. Update Tour");
             Console.WriteLine($"{(int)TourMenu.Delete}. Delete Tour");
             Console.WriteLine($"{(int)TourMenu.Search}. Search Tours");

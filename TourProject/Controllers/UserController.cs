@@ -5,6 +5,7 @@ using Repository.Repositories.IRepositories;
 using Service.Helpers.Extensions;
 using Service.Services;
 using Service.Services.IServices;
+using System.Text.RegularExpressions;
 
 namespace TourProject.Controllers
 {
@@ -70,9 +71,9 @@ namespace TourProject.Controllers
                         Console.WriteLine("Email cannot contain spaces. Please try again.");
                         continue;
                     }
-                    if (!email.Contains("@") || !email.Contains("."))
+                    if (!Regex.IsMatch(email, @"\A[^@\s]+@(?:[A-Za-z0-9-]+\.)+[A-Za-z]{2,}\z"))
                     {
-                        Console.WriteLine("Email must contain '@' and '.'. Please try again.");
+                        Console.WriteLine("Please enter a valid email address.");
                         continue;
                     }
                     if (_userService.ExistsByEmail(email))
@@ -175,6 +176,10 @@ namespace TourProject.Controllers
 
                 Console.Write("Enter new full name (or press Enter to keep current): ");
                 string? fullName = Console.ReadLine();
+                if (fullName is null)
+                {
+                    return;
+                }
                 while (true)
                 {
                     if (string.IsNullOrWhiteSpace(fullName))
@@ -206,6 +211,10 @@ namespace TourProject.Controllers
                 while (true)
                 {
                     email = Console.ReadLine();
+                    if (email is null)
+                    {
+                        return;
+                    }
                     if (string.IsNullOrWhiteSpace(email))
                     {
                         email = currentUser.Email;
@@ -234,10 +243,9 @@ namespace TourProject.Controllers
                         Console.Write("Enter new email (or press Enter to keep current): ");
                         continue;
                     }
-                    if (!email.Contains("@") || !email.Contains("."))
+                    if (!Regex.IsMatch(email, @"\A[^@\s]+@(?:[A-Za-z0-9-]+\.)+[A-Za-z]{2,}\z"))
                     {
-                        Console.WriteLine("Email must contain '@' and '.'. Please try again.");
-                        Console.Write("Enter new email (or press Enter to keep current): ");
+                        Console.WriteLine("Please enter a valid email address or press Enter to keep current.");
                         continue;
                     }
                     break;
@@ -247,11 +255,20 @@ namespace TourProject.Controllers
                 {
                     Console.Write("Enter new password (or press Enter to keep current): ");
                     password = Console.ReadLine();
+                    if(password is null)
+                    {
+                        return;
+                    }
                     if (string.IsNullOrWhiteSpace(password))
                     {
                         password = null;
                         Console.WriteLine("No changes made to password.");
                         break;
+                    }
+                    if (_userService.IsCurrentPassword(currentUser, password))
+                    {
+                        Console.WriteLine("This is your current password. Enter a different password or press Enter to keep it.");
+                        continue;
                     }
                     if (password.Length < 8)
                     {
@@ -345,9 +362,9 @@ namespace TourProject.Controllers
                         Console.WriteLine("Email cannot contain spaces. Please try again.");
                         continue;
                     }
-                    if (!email.Contains("@") || !email.Contains("."))
+                    if (!Regex.IsMatch(email, @"\A[^@\s]+@(?:[A-Za-z0-9-]+\.)+[A-Za-z]{2,}\z"))
                     {
-                        Console.WriteLine("Email must contain '@' and '.'. Please try again.");
+                        Console.WriteLine("Please enter a valid email address.");
                         continue;
                     }
 

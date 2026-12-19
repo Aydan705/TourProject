@@ -38,11 +38,11 @@ namespace TourProject.Controllers
                         continue;
                     }
                     name = string.Join(" ", name.Trim().Split(new[] { ' ', '\t' }, StringSplitOptions.RemoveEmptyEntries));
-                    if (name.Any(char.IsPunctuation))
-                    {
-                        Console.WriteLine("Tour name cannot contain punctuation. Please try again.");
-                        continue;
-                    }
+                    //if (name.Any(char.IsPunctuation))
+                    //{
+                    //    Console.WriteLine("Tour name cannot contain punctuation. Please try again.");
+                    //    continue;
+                    //}
                     name = name.ToSentenceCase();
                     break;
                 }
@@ -61,16 +61,16 @@ namespace TourProject.Controllers
                         continue;
                     }
                     destination = string.Join(" ", destination.Trim().Split(new[] { ' ', '\t' }, StringSplitOptions.RemoveEmptyEntries));
-                    if (destination.Any(char.IsDigit))
-                    {
-                        Console.WriteLine("Destination cannot contain numbers. Please try again.");
-                        continue;
-                    }
-                    if (destination.Any(char.IsPunctuation))
-                    {
-                        Console.WriteLine("Destination cannot contain punctuation. Please try again.");
-                        continue;
-                    }
+                    //if (destination.Any(char.IsDigit))
+                    //{
+                    //    Console.WriteLine("Destination cannot contain numbers. Please try again.");
+                    //    continue;
+                    //}
+                    //if (destination.Any(char.IsPunctuation))
+                    //{
+                    //    Console.WriteLine("Destination cannot contain punctuation. Please try again.");
+                    //    continue;
+                    //}
                     destination = destination.ToSentenceCase();
                     break;
                 }
@@ -177,7 +177,7 @@ namespace TourProject.Controllers
                 Console.WriteLine("All Tours:");
                 foreach (var tour in tours)
                 {
-                    Console.WriteLine($"Id: {tour.Id}, Name: {tour.Name}, Destination: {tour.Destination}, Start Date: {tour.StartDate.ToShortDateString()}, Price: {tour.Price:C}, Capacity: {tour.Capacity}");
+                    Console.WriteLine($"Id: {tour.Id}, Name: {tour.Name}, Created by: {tour.CreatedByUserId}, Destination: {tour.Destination}, Start Date: {tour.StartDate.ToShortDateString()}, Price: {tour.Price:C}, Capacity: {tour.Capacity}");
                 }
             }
             catch (Exception ex)
@@ -332,6 +332,22 @@ namespace TourProject.Controllers
         {
             try
             {
+                var tours = _tourService.GetToursByCreatorId(currentUser.Id);
+
+                if (tours.Count == 0)
+                {
+                    Console.WriteLine("You have no tours to update.");
+                    return;
+                }
+
+                Console.WriteLine("Your tours:");
+
+                foreach (var tour in tours)
+                {
+                    Console.WriteLine(
+                        $"Tour ID: {tour.Id}, Name: {tour.Name}, Destination: {tour.Destination}, " +
+                        $"Price: {tour.Price:0.00}, Capacity: {tour.Capacity}");
+                }
                 int id;
                 Tour? existingTour;
 
@@ -367,23 +383,25 @@ namespace TourProject.Controllers
                         Console.WriteLine(ex.Message);
                         continue;
                     }
+                    if (existingTour is null)
+                    {
+                        Console.WriteLine($"No tour found with ID {id}.");
+                        continue;
+                    }
+
+                    if (existingTour.CreatedByUserId != currentUser.Id)
+                    {
+                        Console.WriteLine("You are not the creator of this tour. Please choose another Tour ID.");
+                        continue;
+                    }
+
+                    if (existingTour.IsDeleted)
+                    {
+                        Console.WriteLine("This tour has been deleted. Please choose another Tour ID.");
+                        continue;
+                    }
 
                     break;
-                }
-                if (existingTour != null && existingTour.CreatedByUserId != currentUser.Id)
-                {
-                    Console.WriteLine("You are not the creator of this tour.");
-                    return;
-                }
-                if (existingTour == null)
-                {
-                    Console.WriteLine($"No tour found with ID {id}.");
-                    return;
-                }
-                if (existingTour.IsDeleted)
-                {
-                    Console.WriteLine("This tour has been deleted.");
-                    return;
                 }
                 string? name;
                 while (true)
@@ -397,16 +415,6 @@ namespace TourProject.Controllers
                         break;
                     }
                     name = string.Join(" ", name.Trim().Split(new[] { ' ', '\t' }, StringSplitOptions.RemoveEmptyEntries));
-                    //if (name.Any(char.IsDigit))
-                    //{
-                    //    Console.WriteLine("Tour name cannot contain numbers. Please try again.");
-                    //    continue;
-                    //}
-                    if (name.Any(char.IsPunctuation))
-                    {
-                        Console.WriteLine("Tour name cannot contain punctuation. Please try again.");
-                        continue;
-                    }
                     name = name.ToSentenceCase();
                     
                     break;
@@ -423,16 +431,6 @@ namespace TourProject.Controllers
                         break;
                     }
                     destination = string.Join(" ", destination.Trim().Split(new[] { ' ', '\t' }, StringSplitOptions.RemoveEmptyEntries));
-                    if (destination.Any(char.IsDigit))
-                    {
-                        Console.WriteLine("Destination cannot contain numbers. Please try again.");
-                        continue;
-                    }
-                    if (destination.Any(char.IsPunctuation))
-                    {
-                        Console.WriteLine("Destination cannot contain punctuation. Please try again.");
-                        continue;
-                    }
                     destination = destination.ToSentenceCase();
 
                     break;
@@ -563,7 +561,7 @@ namespace TourProject.Controllers
                 Console.WriteLine("All Tours : ");
                 foreach (var tour in tours)
                 {
-                    Console.WriteLine($"Id: {tour.Id}, Name: {tour.Name}, Destination: {tour.Destination}, Start Date: {tour.StartDate.ToShortDateString()}, Price: {tour.Price:C}, Capacity: {tour.Capacity}");
+                    Console.WriteLine($"Id: {tour.Id}, Name: {tour.Name}, Created by: {tour.CreatedByUserId}, Destination: {tour.Destination}, Start Date: {tour.StartDate.ToShortDateString()}, Price: {tour.Price:C}, Capacity: {tour.Capacity}");
                 }
             }
             catch (Exception ex)
@@ -647,20 +645,6 @@ namespace TourProject.Controllers
 
                     tourName = string.Join(" ", tourName.Split(
                         new[] { ' ', '\t' }, StringSplitOptions.RemoveEmptyEntries));
-                    //if(string.IsNullOrWhiteSpace(tourName))
-                    //{
-                    //    Console.WriteLine("No tour name entered. Displaying all tours:");
-                    //    foreach (var tour in _tourService.GetAllTours())
-                    //    {
-                    //        Console.WriteLine($"Id: {tour.Id}, Name: {tour.Name}, Destination: {tour.Destination}, Start Date: {tour.StartDate.ToShortDateString()}, Price: {tour.Price:C}, Capacity: {tour.Capacity}");
-                    //    }
-                    //    return;
-                    //}
-                    if (tourName.Any(char.IsPunctuation))
-                    {
-                        Console.WriteLine("Tour name cannot contain punctuation. Please try again.");
-                        continue;
-                    }
                     var tours = _tourService.FilterTours(choice, tourName);
                     if (tours == null || !tours.Any())
                     {
@@ -718,7 +702,6 @@ namespace TourProject.Controllers
                 {
                     Console.Write("Enter the number of top booked tours to retrieve (or press Enter to go back): ");
                     string? countInput = Console.ReadLine();
-                    //countInput = string.Join(" ", countInput?.Trim().Split(new[] { ' ', '\t' }, StringSplitOptions.RemoveEmptyEntries));
                     if (string.IsNullOrWhiteSpace(countInput))
                     {
                         return;
@@ -741,7 +724,7 @@ namespace TourProject.Controllers
                 {
                     int bookedSeats = _bookingService.GetBookedSeatsCount(tour.Id, 0);
                     decimal bookingPercentage = tour.Capacity > 0 ? ((decimal)bookedSeats / tour.Capacity) * 100 : 0;
-                    Console.WriteLine($"Id: {tour.Id}, Name: {tour.Name}, Destination: {tour.Destination}, Start Date: {tour.StartDate.ToShortDateString()}, Price: {tour.Price:C}, Capacity: {tour.Capacity}, Booked Seats: {bookedSeats}, Booking Percentage: {bookingPercentage:F2}%");
+                    Console.WriteLine($"Id: {tour.Id}, Name: {tour.Name}, Capacity: {tour.Capacity}, Booked Seats: {bookedSeats}, Booking Percentage: {bookingPercentage:F2}%");
                 }
             }
             catch (Exception ex)
@@ -758,7 +741,6 @@ namespace TourProject.Controllers
                 {
                     Console.Write("Enter the number of top booked tours to retrieve with percentage (or press Enter to go back): ");
                     string? countInput = Console.ReadLine();
-                    //countInput = string.Join(" ", countInput?.Trim().Split(new[] { ' ', '\t' }, StringSplitOptions.RemoveEmptyEntries));
                     if (string.IsNullOrWhiteSpace(countInput))
                     {
                         return;
@@ -781,7 +763,7 @@ namespace TourProject.Controllers
                 {
                     int bookedSeats = _bookingService.GetBookedSeatsCount(tour.Id, 0);
                         decimal bookingPercentage = tour.Capacity > 0 ? ((decimal)bookedSeats / tour.Capacity) * 100 : 0;
-                    Console.WriteLine($"Id: {tour.Id}, Name: {tour.Name}, Destination: {tour.Destination}, Start Date: {tour.StartDate.ToShortDateString()}, Price: {tour.Price:C}, Capacity: {tour.Capacity}, Booked Seats: {bookedSeats}, Booking Percentage: {bookingPercentage:F2}%");
+                    Console.WriteLine($"Id: {tour.Id}, Name: {tour.Name}, Capacity: {tour.Capacity}, Booked Seats: {bookedSeats}, Booking Percentage: {bookingPercentage:F2}%");
                 }
             }
             catch (Exception ex)
