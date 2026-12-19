@@ -46,8 +46,14 @@ namespace TourProject.Controllers
                         Console.WriteLine("Full name cannot contain punctuation. Please try again.");
                         continue;
                     }
-                    fullName = string.Join(" ", fullName.Split(new[] { ' ', '\t' }, StringSplitOptions.RemoveEmptyEntries));
-                    fullName = fullName.FormatFullName();
+                    string[] nameParts = fullName.Split(new[] { ' ', '\t' }, StringSplitOptions.RemoveEmptyEntries);
+                    if (!HasValidNameLengths(nameParts))
+                    {
+                        Console.WriteLine("First name must have at least 3 characters and last name at least 6.");
+                        continue;
+                    }
+
+                    fullName = string.Join(" ", nameParts).FormatFullName();
 
                     break;
                 }
@@ -174,14 +180,16 @@ namespace TourProject.Controllers
             {
                 Console.WriteLine($"Current full name: {currentUser.FullName}");
 
-                Console.Write("Enter new full name (or press Enter to keep current): ");
-                string? fullName = Console.ReadLine();
-                if (fullName is null)
-                {
-                    return;
-                }
+                string? fullName;
                 while (true)
                 {
+                    Console.Write("Enter new full name (or press Enter to keep current): ");
+                    fullName = Console.ReadLine();
+                    if (fullName is null)
+                    {
+                        return;
+                    }
+
                     if (string.IsNullOrWhiteSpace(fullName))
                     {
                         fullName = currentUser.FullName;
@@ -191,19 +199,22 @@ namespace TourProject.Controllers
                     if (fullName.Any(char.IsDigit))
                     {
                         Console.WriteLine("Full name cannot contain numbers. Please try again.");
-                        Console.Write("Enter new full name (or press Enter to keep current): ");
-                        fullName = Console.ReadLine();
                         continue;
                     }
                     if (fullName.Any(char.IsPunctuation))
                     {
                         Console.WriteLine("Full name cannot contain punctuation. Please try again.");
-                        Console.Write("Enter new full name (or press Enter to keep current): ");
-                        fullName = Console.ReadLine();
                         continue;
                     }
-                    fullName = string.Join(" ", fullName.Split(new[] { ' ', '\t' }, StringSplitOptions.RemoveEmptyEntries));
-                    fullName = fullName.FormatFullName();
+
+                    string[] nameParts = fullName.Split(new[] { ' ', '\t' }, StringSplitOptions.RemoveEmptyEntries);
+                    if (!HasValidNameLengths(nameParts))
+                    {
+                        Console.WriteLine("First name must have at least 3 characters and last name at least 6.");
+                        continue;
+                    }
+
+                    fullName = string.Join(" ", nameParts).FormatFullName();
                     break;
                 }
                 Console.Write("Enter new email (or press Enter to keep current): ");
@@ -317,6 +328,13 @@ namespace TourProject.Controllers
                 Console.WriteLine($"Error updating user: {ex.Message}");
             }
         }
+        private static bool HasValidNameLengths(string[] nameParts)
+        {
+            return nameParts.Length >= 2 &&
+                nameParts[0].Length >= 3 &&
+                nameParts[nameParts.Length - 1].Length >= 6;
+        }
+
         public void DeleteUser(User currentUser)
         {
             try

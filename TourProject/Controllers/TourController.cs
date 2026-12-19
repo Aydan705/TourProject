@@ -12,6 +12,7 @@ namespace TourProject.Controllers
 {
     public class TourController
     {
+        private const int MinimumTourTextLength = 3;
         private readonly ITourService _tourService;
         private readonly IBookingService _bookingService;
         public TourController(IUnitOfWork unitOfWork)
@@ -38,6 +39,11 @@ namespace TourProject.Controllers
                         continue;
                     }
                     name = string.Join(" ", name.Trim().Split(new[] { ' ', '\t' }, StringSplitOptions.RemoveEmptyEntries));
+                    if (name.Length < MinimumTourTextLength)
+                    {
+                        Console.WriteLine($"Tour name must have at least {MinimumTourTextLength} characters. Please try again.");
+                        continue;
+                    }
                     //if (name.Any(char.IsPunctuation))
                     //{
                     //    Console.WriteLine("Tour name cannot contain punctuation. Please try again.");
@@ -61,6 +67,11 @@ namespace TourProject.Controllers
                         continue;
                     }
                     destination = string.Join(" ", destination.Trim().Split(new[] { ' ', '\t' }, StringSplitOptions.RemoveEmptyEntries));
+                    if (destination.Length < MinimumTourTextLength)
+                    {
+                        Console.WriteLine($"Destination must have at least {MinimumTourTextLength} characters. Please try again.");
+                        continue;
+                    }
                     //if (destination.Any(char.IsDigit))
                     //{
                     //    Console.WriteLine("Destination cannot contain numbers. Please try again.");
@@ -408,6 +419,10 @@ namespace TourProject.Controllers
                 {
                     Console.Write("Enter new tour name: ");
                     name = Console.ReadLine();
+                    if (name is null)
+                    {
+                        return;
+                    }
                     if (string.IsNullOrWhiteSpace(name))
                     {
                         Console.WriteLine("No changes made.");
@@ -415,6 +430,11 @@ namespace TourProject.Controllers
                         break;
                     }
                     name = string.Join(" ", name.Trim().Split(new[] { ' ', '\t' }, StringSplitOptions.RemoveEmptyEntries));
+                    if (name.Length < MinimumTourTextLength)
+                    {
+                        Console.WriteLine($"Tour name must have at least {MinimumTourTextLength} characters. Please try again.");
+                        continue;
+                    }
                     name = name.ToSentenceCase();
                     
                     break;
@@ -424,6 +444,10 @@ namespace TourProject.Controllers
                 {
                     Console.Write("Enter new destination: ");
                     destination = Console.ReadLine();
+                    if (destination is null)
+                    {
+                        return;
+                    }
                     if (string.IsNullOrWhiteSpace(destination))
                     {
                         Console.WriteLine("No changes made.");
@@ -431,6 +455,11 @@ namespace TourProject.Controllers
                         break;
                     }
                     destination = string.Join(" ", destination.Trim().Split(new[] { ' ', '\t' }, StringSplitOptions.RemoveEmptyEntries));
+                    if (destination.Length < MinimumTourTextLength)
+                    {
+                        Console.WriteLine($"Destination must have at least {MinimumTourTextLength} characters. Please try again.");
+                        continue;
+                    }
                     destination = destination.ToSentenceCase();
 
                     break;
@@ -440,6 +469,10 @@ namespace TourProject.Controllers
                 {
                     Console.Write("Enter new price: ");
                     string? priceInput = Console.ReadLine();
+                    if (priceInput is null)
+                    {
+                        return;
+                    }
                     if (string.IsNullOrWhiteSpace(priceInput))
                     {
                         Console.WriteLine("No changes made.");
@@ -467,6 +500,10 @@ namespace TourProject.Controllers
                 {
                     Console.Write("Enter new capacity: ");
                     string? capacityInput = Console.ReadLine();
+                    if (capacityInput is null)
+                    {
+                        return;
+                    }
                     if (string.IsNullOrWhiteSpace(capacityInput))
                     {
                         Console.WriteLine("No changes made.");
@@ -499,6 +536,10 @@ namespace TourProject.Controllers
                 {
                     Console.Write("Enter new start date (yyyy-MM-dd): ");
                     string? startDateInput = Console.ReadLine();
+                    if (startDateInput is null)
+                    {
+                        return;
+                    }
                     if (string.IsNullOrWhiteSpace(startDateInput))
                     {
                         Console.WriteLine("No changes made.");
@@ -551,7 +592,8 @@ namespace TourProject.Controllers
         {
             try
             {
-                var tours = _tourService.GetToursByCreatorId(currentUser.Id);
+                //var tours = _tourService.GetToursByCreatorId(currentUser.Id);
+                var tours = _tourService.GetToursByCreatorId(currentUser.Id, nameof(Tour.CreatedByUser));
                 if (tours == null || !tours.Any())
                 {
                     Console.WriteLine("No tours found for the current user.");
@@ -561,7 +603,7 @@ namespace TourProject.Controllers
                 Console.WriteLine("All Tours : ");
                 foreach (var tour in tours)
                 {
-                    Console.WriteLine($"Id: {tour.Id}, Name: {tour.Name}, Created by: {tour.CreatedByUserId}, Destination: {tour.Destination}, Start Date: {tour.StartDate.ToShortDateString()}, Price: {tour.Price:C}, Capacity: {tour.Capacity}");
+                    Console.WriteLine($"Id: {tour.Id}, Name: {tour.Name}, Created by: {tour.CreatedByUser.FullName}, Destination: {tour.Destination}, Start Date: {tour.StartDate.ToShortDateString()}, Price: {tour.Price:C}, Capacity: {tour.Capacity}");
                 }
             }
             catch (Exception ex)
@@ -793,8 +835,21 @@ namespace TourProject.Controllers
                 }
             }
 
-            return decimal.TryParse(normalizedInput,NumberStyles.AllowLeadingSign | NumberStyles.AllowDecimalPoint,
-                                    CultureInfo.InvariantCulture,out price) && price <= PriceLimits.MaxAmount;
+            if (!decimal.TryParse(
+                normalizedInput,
+                NumberStyles.AllowLeadingSign | NumberStyles.AllowDecimalPoint,
+                CultureInfo.InvariantCulture,
+                out price))
+            {
+                return false;
+            }
+
+            if (price == 0m && normalizedInput.StartsWith('-'))
+            {
+                return false;
+            }
+
+            return price <= PriceLimits.MaxAmount;
         }
 
     }

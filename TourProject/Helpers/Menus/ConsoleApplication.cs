@@ -25,7 +25,7 @@ namespace TourProject.Helpers.Menus
                         return;
                     }
 
-                    if (!int.TryParse(authInput, out int authOption))
+                    if (!TryParseMenuOption(authInput, out int authOption))
                     {
                         Console.WriteLine("Please enter a valid number.");
                         continue;
@@ -65,7 +65,7 @@ namespace TourProject.Helpers.Menus
                     return;
                 }
 
-                if (!int.TryParse(mainInput, out int mainOption))
+                if (!TryParseMenuOption(mainInput, out int mainOption))
                 {
                     Console.WriteLine("Please enter a valid number.");
                     continue;
@@ -97,6 +97,16 @@ namespace TourProject.Helpers.Menus
             }
         }
 
+        private static bool TryParseMenuOption(string input, out int option)
+        {
+            if (!int.TryParse(input, out option))
+            {
+                return false;
+            }
+
+            return option != 0 || !input.TrimStart().StartsWith('-');
+        }
+
     private void RunTourMenu(User currentUser)
     {
         while (true)
@@ -109,7 +119,7 @@ namespace TourProject.Helpers.Menus
                 return;
             }
 
-            if (!int.TryParse(input, out int tourOption))
+            if (!TryParseMenuOption(input, out int tourOption))
             {
                 Console.WriteLine("Please enter a valid number.");
                 continue;
@@ -178,7 +188,7 @@ namespace TourProject.Helpers.Menus
                 return;
             }
 
-            if (!int.TryParse(input, out int bookingOption))
+            if (!TryParseMenuOption(input, out int bookingOption))
             {
                 Console.WriteLine("Please enter a valid number.");
                 continue;

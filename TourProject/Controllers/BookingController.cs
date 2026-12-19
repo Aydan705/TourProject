@@ -455,6 +455,33 @@ namespace TourProject.Controllers
                 
                     if (choice == "2")
                     {
+                        var tours = _tourService.GetActiveTours()
+                            .Where(tour => tour.Id != existingBooking.TourId &&
+                                          tour.StartDate.Date >= DateTime.Today)
+                            .ToList();
+
+                        if (tours.Count == 0)
+                        {
+                            Console.WriteLine("No other current or upcoming tours found.");
+                            continue;
+                        }
+
+                        Console.WriteLine("Choose a new tour:");
+                        foreach (var tour in tours)
+                        {
+                            var activeBooking = bookings.FirstOrDefault(booking => booking.TourId == tour.Id);
+                            string bookingNote = "";
+
+                            if (activeBooking is not null)
+                            {
+                                bookingNote = $" | You already have an active booking (ID: {activeBooking.Id})";
+                            }
+
+                            Console.WriteLine(
+                                $"Tour ID: {tour.Id}, Name: {tour.Name}, " +
+                                $"Date: {tour.StartDate:yyyy-MM-dd}, Price: {tour.Price:0.00}{bookingNote}");
+                        }
+
                         while (true)
                         {
                             Console.Write("Enter the new Tour ID (or press Enter to go back): ");
@@ -560,15 +587,18 @@ namespace TourProject.Controllers
         {
             try
             {
-                var bookings = _bookingService.GetBookingsByUserId(currentUser, nameof(Booking.Tour));
+                var bookings = _bookingService
+                    .GetBookingsByUserId(currentUser, nameof(Booking.Tour))
+                    .Where(booking => booking.Status == Status.Active)
+                    .ToList();
 
                 if (bookings.Count == 0)
                 {
-                    Console.WriteLine("You have no bookings.");
+                    Console.WriteLine("You have no active bookings.");
                     return;
                 }
                
-                Console.WriteLine("Bookings for the current user:");
+                Console.WriteLine("Your active bookings:");
                 foreach (var booking in bookings)
                 {
                     Console.WriteLine($"Booking ID: {booking.Id}, Tour ID: {booking.TourId}, Customer Name: {booking.CustomerName}, Seat Count: {booking.SeatCount}, Status: {booking.Status}, Tour Name: {booking.Tour.Name}, Price: {booking.TotalPrice}");
